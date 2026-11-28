@@ -1,0 +1,864 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Návrh webu – HF Auto, autoservis a pneuservis Praha 6</title>
+<meta name="description" content="Neoficiální návrh nového webu pro HF Auto s.r.o., Papírenská 180/1, Praha 6 – Bubeneč.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%231F5A43'/%3E%3Crect x='5' y='5' width='54' height='54' rx='10' fill='none' stroke='%23fff' stroke-width='3'/%3E%3Ctext x='32' y='42' text-anchor='middle' font-family='Arial' font-weight='700' font-size='24' fill='%23fff'%3EHF%3C/text%3E%3Crect x='18' y='50' width='28' height='4' fill='%23C4520F'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=Barlow:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --porcelain:#EEF1F2;
+  --paper:#FAFBFB;
+  --cobalt:#1F5A43;
+  --cobalt-deep:#143D2D;
+  --cobalt-tint:#E2EFE7;
+  --signal:#C4520F;
+  --ink:#23272B;
+  --steel:#5A646C;
+  --line:#D3D9DE;
+  --amber:#F2A100;
+  --green:#22875A;
+  --dash:#1C2329;
+  --head:"Barlow Condensed","Arial Narrow","Liberation Sans Narrow",sans-serif;
+  --body:"Barlow",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --wrap:1160px;
+  --field:#fff;
+  --raised:#fff;
+  --link:#1F5A43;
+  --detail:#F7F9FA;
+  --footer:#23272B;
+  --bar:rgba(250,251,251,.96);
+  --prop-ink:#143D2D;
+  --urg-red-bg:#FBE3E1;--urg-red:#A11E15;
+  --urg-amb-bg:#FFF0CC;--urg-amb:#7A5000;
+  color-scheme:light dark;
+}
+@media (prefers-color-scheme:dark){
+  :root{
+    --porcelain:#14181B;
+    --paper:#1A1F23;
+    --ink:#E6EAED;
+    --steel:#A3AEB6;
+    --line:#2F3940;
+    --cobalt-tint:#17302A;
+    --field:#20262B;
+    --raised:#20262B;
+    --link:#8FD6B4;
+    --detail:#232B32;
+    --footer:#0E1114;
+    --bar:rgba(26,31,35,.96);
+    --prop-ink:#BFE8D3;
+    --urg-red-bg:rgba(255,74,61,.16);--urg-red:#FF9A90;
+    --urg-amb-bg:rgba(242,161,0,.16);--urg-amb:#FFC94D;
+  }
+  .btn-primary:hover{background:#2A7A5B}
+}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html{scroll-behavior:smooth;scroll-padding-top:84px;-webkit-text-size-adjust:100%}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{margin:0;background:var(--porcelain);color:var(--ink);font:400 17px/1.6 var(--body)}
+img,svg{display:block}
+a{color:var(--link)}
+a:hover{color:var(--link);text-decoration-thickness:2px}
+:focus-visible{outline:3px solid var(--signal);outline-offset:3px;border-radius:4px}
+.wrap{max-width:var(--wrap);margin:0 auto;padding:0 22px}
+.skip{position:absolute;left:-9999px;top:8px;background:var(--raised);color:var(--ink);padding:10px 14px;z-index:50}
+.skip:focus{left:12px}
+h1,h2,h3{font-family:var(--head);line-height:1.02;margin:0;letter-spacing:.005em}
+h2{font-size:clamp(34px,5vw,52px);font-weight:800}
+h3{font-size:25px;font-weight:700}
+p{margin:0}
+.lead{color:var(--steel);max-width:60ch;margin-top:14px;font-size:18px}
+
+/* proposal strip */
+.proposal{background:var(--cobalt-tint);color:var(--prop-ink);font-size:14.5px;line-height:1.45;padding:9px 22px;text-align:center}
+.proposal strong{font-weight:700}
+
+.proposal button{appearance:none;border:0;background:none;color:inherit;font:inherit;font-weight:700;text-decoration:underline;text-underline-offset:3px;cursor:pointer;padding:2px 4px;margin-left:4px}
+.offer{background:var(--cobalt-tint);color:var(--ink);border-bottom:1px solid var(--line)}
+.offer .wrap{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,.8fr);gap:20px 48px;padding-top:22px;padding-bottom:28px}
+.offer h2{font-size:clamp(28px,4vw,38px)}
+.offer p{margin-top:10px;max-width:60ch}
+.offer ul{margin:12px 0 0;padding:0;list-style:none}
+.offer li{position:relative;padding:7px 0 7px 30px;border-bottom:1px solid var(--line)}
+.offer li::before{content:"";position:absolute;left:4px;top:15px;width:12px;height:7px;border-left:3px solid var(--green);border-bottom:3px solid var(--green);transform:rotate(-45deg)}
+.offer .price{font:800 clamp(44px,6vw,60px)/1 var(--head);margin-top:8px}
+.offer .price small{font:500 16px/1.3 var(--body);color:var(--steel);display:block;margin-top:6px}
+.offer .btn{margin-top:18px}
+@media (max-width:760px){.offer .wrap{grid-template-columns:1fr}}
+
+/* header */
+.top{position:sticky;top:0;z-index:20;background:var(--paper);border-bottom:1px solid var(--line)}
+.top .wrap{display:flex;align-items:center;gap:22px;min-height:66px}
+.brand{display:flex;align-items:center;gap:11px;text-decoration:none;color:var(--ink);flex:0 1 auto;min-width:0}
+.brand-mark{width:40px;height:40px;border-radius:9px;background:var(--cobalt);box-shadow:inset 0 0 0 3px var(--cobalt),inset 0 0 0 5px #fff;display:grid;place-items:center;color:#fff;font:800 22px/1 var(--head);position:relative}
+.brand-mark::after{content:"";position:absolute;left:10px;right:10px;bottom:6px;height:3px;background:var(--signal)}
+.brand-name{font:800 22px/1 var(--head)}
+.brand-name small{display:block;font:500 13.5px/1.2 var(--body);color:var(--steel);margin-top:3px}
+.nav{display:flex;gap:4px;margin-left:auto}
+.nav a{text-decoration:none;color:var(--ink);font-weight:600;font-size:16px;padding:9px 12px;border-radius:8px}
+.nav a:hover{background:var(--porcelain);color:var(--cobalt)}
+.call{flex:none;display:inline-flex;align-items:center;gap:8px;background:var(--signal);color:#fff;text-decoration:none;font-weight:700;padding:11px 16px;border-radius:10px}
+.call:hover{background:#A6440B;color:#fff}
+.call svg{width:18px;height:18px}
+.call .c-short{display:none}
+@media (max-width:860px){
+  .top .wrap{flex-wrap:wrap;gap:0 12px;padding-top:8px}
+  .call{margin-left:auto}
+  .nav{order:3;width:100%;margin:6px -10px 4px;overflow-x:auto;scrollbar-width:none}
+  .nav::-webkit-scrollbar{display:none}
+  .nav a{flex:none;padding:8px 10px}
+}
+@media (max-width:460px){
+  .top .wrap{padding-left:16px;padding-right:16px}
+  .brand{gap:9px}
+  .brand-mark{width:36px;height:36px;font-size:20px}
+  .brand-name{font-size:19px}
+  .brand-name small{font-size:12.5px}
+  .call .c-long{display:none}
+  .call .c-short{display:inline}
+  .call{padding:10px 14px}
+}
+
+/* hero */
+.hero{padding:clamp(36px,6vw,72px) 0 clamp(40px,6vw,64px)}
+.hero-grid{display:grid;grid-template-columns:1.02fr .98fr;gap:clamp(28px,5vw,64px);align-items:center}
+.hero h1{font-size:clamp(46px,7.2vw,82px);font-weight:800;max-width:12ch}
+.hero .lead{color:var(--ink);opacity:.86}
+.status{display:inline-flex;align-items:center;gap:10px;margin-top:26px;border:2px solid var(--ink);border-radius:10px;padding:9px 15px;font-weight:600;line-height:1.3;background:var(--raised)}
+.status .dot{width:11px;height:11px;border-radius:50%;background:var(--green);flex:none;box-shadow:0 0 0 4px rgba(34,135,90,.16)}
+.status[data-state="lunch"] .dot{background:var(--amber);box-shadow:0 0 0 4px rgba(242,161,0,.2)}
+.status[data-state="closed"] .dot{background:var(--signal);box-shadow:0 0 0 4px rgba(214,47,36,.16)}
+.ctas{display:flex;flex-wrap:wrap;gap:12px;margin-top:22px}
+.btn{display:inline-flex;align-items:center;justify-content:center;text-align:center;gap:9px;min-height:52px;padding:10px 22px;line-height:1.2!important;border-radius:11px;font:700 17px/1 var(--body);text-decoration:none;border:2px solid transparent;cursor:pointer}
+.btn-primary{background:var(--cobalt);color:#fff}
+.btn-primary:hover{background:var(--cobalt-deep);color:#fff}
+.btn-ghost{background:transparent;color:var(--ink);border-color:var(--ink)}
+.btn-ghost:hover{background:var(--raised);color:var(--ink)}
+.addr{margin-top:18px;color:var(--steel);font-size:16px}
+
+/* enamel sign */
+.sign{position:relative;border-radius:24px;padding:clamp(26px,4.4vw,46px) clamp(24px,4.4vw,46px) clamp(30px,4.8vw,50px);color:#fff;
+  background:radial-gradient(130% 100% at 18% 8%,#2F7D5E 0%,var(--cobalt) 46%,var(--cobalt-deep) 100%);
+  box-shadow:inset 0 0 0 7px var(--cobalt-deep),inset 0 0 0 11px #F7F9FB,inset 0 0 0 13px rgba(0,0,0,.12),0 30px 50px -28px rgba(20,61,45,.75),0 2px 0 rgba(0,0,0,.08);
+  transform:rotate(-1.2deg)}
+.sign::after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;background:linear-gradient(112deg,rgba(255,255,255,.17) 0 21%,rgba(255,255,255,0) 21.4%)}
+.chip{position:absolute;right:15%;bottom:9px;width:26px;height:9px;background:#0B2219;border-radius:46% 54% 60% 40%/60% 45% 55% 40%;box-shadow:inset 1px 1px 0 rgba(255,255,255,.12)}
+.screw{position:absolute;width:13px;height:13px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff 0,#C9CED3 35%,#7C858D 100%);box-shadow:0 1px 1px rgba(0,0,0,.35)}
+.screw::after{content:"";position:absolute;left:2px;right:2px;top:5.5px;height:2px;background:#5D656C;transform:rotate(var(--r,35deg))}
+.screw.tl{left:20px;top:20px}.screw.tr{right:20px;top:20px;--r:-20deg}.screw.bl{left:20px;bottom:20px;--r:80deg}.screw.br{right:20px;bottom:20px;--r:10deg}
+.sign-top{font:700 clamp(20px,3.2vw,30px)/1 var(--head);letter-spacing:.14em;padding-left:.14em}
+.sign-main{font:800 clamp(62px,10.5vw,120px)/.86 var(--head);letter-spacing:.01em;margin-top:10px}
+.sign-bar{height:clamp(8px,1.2vw,12px);width:62%;background:var(--signal);margin-top:16px;border-radius:2px;box-shadow:0 1px 0 rgba(0,0,0,.2)}
+.sign-sub{display:flex;justify-content:space-between;align-items:baseline;gap:12px;margin-top:16px;font:600 clamp(17px,2.2vw,22px)/1.2 var(--head);letter-spacing:.06em}
+.sign-sub span:last-child{font-weight:500;opacity:.85;letter-spacing:.02em}
+@media (max-width:860px){
+  .hero-grid{grid-template-columns:1fr}
+  .sign-wrap{order:-1;max-width:560px}
+  .hero h1{max-width:14ch}
+}
+
+/* perks */
+.perks{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,1fr);gap:0;border-top:3px solid var(--ink)}
+.perks li{padding:22px 22px 6px 0}
+.perks li+li{padding-left:22px;border-left:1px solid var(--line)}
+.perks .ico{width:42px;height:42px;border-radius:50%;background:var(--cobalt);color:#fff;display:grid;place-items:center;margin-bottom:12px}
+.perks .ico svg{width:22px;height:22px}
+.perks strong{display:block;font:700 22px/1.1 var(--head)}
+.perks span{display:block;color:var(--steel);font-size:16px;margin-top:6px;line-height:1.45}
+@media (max-width:960px){.perks{grid-template-columns:1fr 1fr}.perks li:nth-child(3){padding-left:0;border-left:0}.perks li:nth-child(n+3){border-top:1px solid var(--line)}}
+@media (max-width:520px){.perks{grid-template-columns:1fr}.perks li,.perks li+li{padding:18px 0 14px;border-left:0}.perks li+li{border-top:1px solid var(--line)}}
+
+section{padding:clamp(56px,8vw,96px) 0}
+.sec-head{max-width:720px;margin-bottom:34px}
+
+/* services */
+#sluzby{background:var(--paper);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.groups{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:34px 40px}
+.group summary{list-style:none;display:flex;align-items:center;gap:10px;padding-bottom:10px;border-bottom:2px solid var(--ink);cursor:default}
+.group summary::-webkit-details-marker{display:none}
+.group h3{display:flex;align-items:center;gap:10px;flex:1}
+.group .cnt,.group .chev{display:none}
+@media (max-width:860px){
+  .groups{gap:0}
+  .group summary{cursor:pointer;padding:16px 0 14px;border-bottom:1px solid var(--line)}
+  .group[open] summary{border-bottom:2px solid var(--ink)}
+  .group .cnt{display:inline;color:var(--steel);font-weight:600;font-size:15px}
+  .group .chev{display:block;width:22px;height:22px;transition:transform .2s;flex:none}
+  .group[open] .chev{transform:rotate(180deg)}
+  .group ul{margin-bottom:12px}
+}
+@media (prefers-reduced-motion:reduce){.group .chev{transition:none}}
+.group h3::before{content:"";width:14px;height:14px;background:var(--signal);border-radius:3px;flex:none}
+.group ul{list-style:none;margin:12px 0 0;padding:0}
+.group li{position:relative;padding:8px 0 8px 22px;border-bottom:1px solid var(--line);line-height:1.4}
+.group li::before{content:"";position:absolute;left:2px;top:19px;width:10px;height:2px;background:var(--cobalt)}
+.extras{margin-top:44px;display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.extra{background:var(--cobalt);color:#fff;border-radius:16px;padding:26px 28px}
+.extra h3{font-size:27px}
+.extra p{margin-top:8px;opacity:.92;max-width:52ch}
+.extra.alt{background:var(--porcelain);color:var(--ink);border:2px solid var(--ink)}
+@media (max-width:760px){.extras{grid-template-columns:1fr}}
+
+/* dashboard */
+.cluster{background:radial-gradient(120% 80% at 50% 0%,#2A333C 0%,var(--dash) 60%);color:#E4E9ED;border-radius:28px;padding:clamp(22px,4vw,40px);display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:clamp(20px,4vw,40px);box-shadow:inset 0 0 0 1px #313C46}
+.lamps{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;align-content:start}
+.lamp{appearance:none;border:1px solid #33404B;background:#12181D;border-radius:18px;padding:18px 8px 14px;display:flex;flex-direction:column;align-items:center;gap:10px;cursor:pointer;color:#E4E9ED;font:600 15px/1.2 var(--body);transition:border-color .15s,background .15s}
+.lamp svg{width:50px;height:50px;color:var(--lc);filter:drop-shadow(0 0 6px var(--glow))}
+.lamp[data-c="amber"]{--lc:#F2A100;--glow:rgba(242,161,0,.55)}
+.lamp[data-c="red"]{--lc:#FF4A3D;--glow:rgba(255,74,61,.5)}
+.lamp:hover{border-color:#56646F;background:#161E24}
+.lamp[aria-pressed="true"]{border-color:var(--lc);background:#1A2228;box-shadow:0 0 0 1px var(--lc) inset}
+.lamp[aria-pressed="true"] svg{filter:drop-shadow(0 0 10px var(--glow)) drop-shadow(0 0 18px var(--glow))}
+.lamp-detail{background:var(--detail);color:var(--ink);border-radius:18px;padding:24px 24px 26px;align-self:start;min-height:100%}
+.lamp-detail .hint{color:var(--steel)}
+.urg{display:inline-block;font-weight:700;font-size:14.5px;padding:5px 11px;border-radius:999px;margin-bottom:12px}
+.urg.red{background:var(--urg-red-bg);color:var(--urg-red)}
+.urg.amber{background:var(--urg-amb-bg);color:var(--urg-amb)}
+.lamp-detail h3{font-size:30px}
+.lamp-detail p{margin-top:10px}
+.lamp-detail .btn{margin-top:18px}
+.note{margin-top:18px;font-size:15px;color:var(--steel)}
+.cluster .note{color:#AEB9C1;grid-column:1/-1;margin-top:0}
+@media (max-width:860px){.cluster{grid-template-columns:1fr}}
+@media (max-width:520px){.lamp-detail .btn{width:100%}}
+@media (max-width:380px){.lamps{gap:9px}.lamp{padding:14px 4px 11px;font-size:14px}.lamp svg{width:42px;height:42px}}
+
+/* booking */
+#objednat{background:var(--paper);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.book{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,.75fr);gap:clamp(24px,5vw,56px);align-items:start}
+form{display:grid;gap:20px}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+@media (max-width:560px){.row2{grid-template-columns:1fr}}
+label,.lbl{display:block;font-weight:600;margin-bottom:7px}
+.opt{font-weight:400;color:var(--steel)}
+input[type=text],input[type=tel],input[type=date],textarea{width:100%;font:400 17px/1.4 var(--body);color:var(--ink);background:var(--field);border:2px solid var(--line);border-radius:10px;padding:12px 14px;min-height:52px}
+textarea{min-height:96px;resize:vertical}
+input:focus,textarea:focus{outline:none;border-color:var(--cobalt);box-shadow:0 0 0 3px rgba(31,90,67,.2)}
+[aria-invalid="true"]{border-color:var(--signal)!important}
+.chips{display:flex;flex-wrap:wrap;gap:9px}
+.chips button{appearance:none;border:2px solid var(--line);background:var(--field);color:var(--ink);border-radius:999px;padding:9px 15px;font:600 16px/1.2 var(--body);cursor:pointer}
+.chips button:hover{border-color:var(--cobalt)}
+.chips button[aria-pressed="true"]{background:var(--cobalt);border-color:var(--cobalt);color:#fff}
+.chips.err button{border-color:var(--signal)}
+.seg{display:flex;border:2px solid var(--line);border-radius:10px;overflow:hidden;background:var(--field);min-height:52px}
+.seg label{flex:1;margin:0;display:flex;align-items:center;justify-content:center;cursor:pointer;font-weight:600;position:relative}
+.seg input{position:absolute;opacity:0;pointer-events:none}
+.seg label+label{border-left:2px solid var(--line)}
+.seg input:checked+span{color:#fff}
+.seg label:has(input:checked){background:var(--cobalt);color:#fff}
+.seg label:has(input:focus-visible){outline:3px solid var(--signal);outline-offset:-3px}
+.check{display:flex;gap:10px;align-items:flex-start;font-weight:500;cursor:pointer;margin:0}
+.check input{width:22px;height:22px;margin:2px 0 0;accent-color:var(--cobalt);flex:none}
+.form-err{color:#A11E15;font-weight:600}
+.side{background:var(--porcelain);border-radius:18px;padding:26px 26px 28px;border:1px solid var(--line)}
+.side h3{font-size:26px}
+.side ol{margin:14px 0 0;padding-left:22px}
+.side li{margin:8px 0}
+.side .call{margin-top:18px}
+.sent{background:var(--raised);border:2px solid var(--green);border-radius:16px;padding:26px}
+@media (max-width:860px){.book{grid-template-columns:1fr}}
+.sent h3{font-size:30px}
+.sent p{margin-top:10px}
+
+/* faq */
+.faq{max-width:820px}
+.faq details{border-bottom:1px solid var(--line)}
+.faq details:first-of-type{border-top:2px solid var(--ink)}
+.faq summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:16px;padding:18px 0;font:700 clamp(21px,2.6vw,25px)/1.2 var(--head)}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"+";font:600 28px/1 var(--body);color:var(--cobalt);flex:none;width:28px;text-align:center}
+.faq details[open] summary::after{content:"–"}
+.faq details p{padding:0 0 18px;max-width:64ch;color:var(--ink);opacity:.9}
+.privacy{font-size:14.5px;color:var(--steel);margin-top:-6px}
+
+/* contact */
+#kontakt{background:var(--paper);border-top:1px solid var(--line)}
+.map-fb{position:absolute;inset:0;display:grid;place-items:center;text-align:center;padding:20px;color:var(--steel);font-weight:600}
+.map iframe{position:relative}
+.contact{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(24px,5vw,56px);align-items:start}
+.big-phone{display:inline-block;font:800 clamp(34px,5vw,46px)/1 var(--head);color:var(--ink);text-decoration:none;margin-top:6px}
+.big-phone:hover{color:var(--cobalt)}
+.c-block{margin-top:22px}
+.c-label{font-weight:600;color:var(--steel);font-size:15px}
+table{border-collapse:collapse;width:100%;margin-top:8px}
+td{padding:9px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+td:first-child{padding-left:0;font-weight:600;width:42%}
+.nw{white-space:nowrap}
+@media (max-width:520px){td:first-child{width:34%}}
+tr.today td{background:var(--raised);color:var(--link)}
+tr.today td:first-child{padding-left:10px;border-left:4px solid var(--signal)}
+.closed{color:var(--steel)}
+.map{border-radius:18px;overflow:hidden;border:2px solid var(--ink);background:#DDE3E7;aspect-ratio:4/3;position:relative}
+.map iframe{width:100%;height:100%;border:0}
+.map-links{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}
+@media (max-width:860px){.contact{grid-template-columns:1fr}}
+
+/* sign entrance */
+@keyframes hang{0%{transform:translateY(-18px) rotate(-7deg);opacity:0}55%{transform:translateY(2px) rotate(.8deg);opacity:1}78%{transform:rotate(-2deg)}100%{transform:rotate(-1.2deg)}}
+.sign{animation:hang .9s cubic-bezier(.2,.7,.3,1) both;transform-origin:50% 0}
+@media (prefers-reduced-motion:reduce){.sign{animation:none}}
+
+/* mobile action bar */
+.actbar{display:none}
+@media (max-width:860px){
+  .actbar{display:flex;gap:10px;position:fixed;left:0;right:0;bottom:0;z-index:30;padding:10px 14px calc(10px + env(safe-area-inset-bottom));background:var(--bar);border-top:1px solid var(--line);box-shadow:0 -8px 24px -18px rgba(0,0,0,.35);transition:transform .25s}
+  .actbar a{flex:1;min-height:50px}
+  .actbar.away{transform:translateY(110%)}
+  body{padding-bottom:76px}
+}
+@media (prefers-reduced-motion:reduce){.actbar{transition:none}}
+
+footer{background:var(--footer);color:#C9D1D7;padding:34px 0 40px;font-size:15.5px}
+footer .wrap{display:grid;gap:10px}
+footer strong{color:#fff}
+footer a{color:#fff}
+</style>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"AutoRepair","name":"HF Auto s.r.o.","alternateName":"HF Auto – autoservis a pneuservis Praha 6","telephone":"+420602657180","email":"hfauto@seznam.cz","url":"https://www.hfauto.cz/",
+ "address":{"@type":"PostalAddress","streetAddress":"Papírenská 180/1","addressLocality":"Praha 6 – Bubeneč","postalCode":"160 00","addressCountry":"CZ"},
+ "openingHoursSpecification":[
+  {"@type":"OpeningHoursSpecification","dayOfWeek":["Monday","Tuesday","Wednesday","Thursday"],"opens":"08:00","closes":"18:00"},
+  {"@type":"OpeningHoursSpecification","dayOfWeek":["Friday"],"opens":"08:00","closes":"17:00"}]}
+</script>
+</head>
+<body>
+<a class="skip" href="#obsah">Přeskočit na obsah</a>
+
+<div class="proposal" role="note"><strong>Návrh nového webu</strong> pro HF Auto. Neoficiální ukázka, kterou připravil Samuel Radiměřský. <button type="button" id="offerBtn" aria-expanded="false" aria-controls="offer">Co nabízím</button></div>
+<div class="offer" id="offer" hidden>
+  <div class="wrap">
+    <div>
+      <h2>Dobrý den, pane Freislebene a pane Hlavso</h2>
+      <p>Tenhle web jsem pro vás připravil jako návrh. Pokud se vám líbí, může do týdne běžet na vaší adrese hfauto.cz.</p>
+      <ul>
+        <li>Objednávka do servisu přes web, zákazníci se nemusí dovolávat</li>
+        <li>Přehled všech služeb včetně CNG, LPG a dekarbonizace motoru</li>
+        <li>Funguje skvěle na mobilu a otevírací dobu pochopí i Google</li>
+        <li>Žádné prázdné sekce, vše aktuální a na jednom místě</li>
+        <li>2 kola úprav podle vašich přání a 30 dní drobných změn zdarma</li>
+        <li>Bonus: cedule s QR kódem na dveře dílny pro online objednávky</li>
+      </ul>
+    </div>
+    <div>
+      <p class="c-label">Cena celkem</p>
+      <p class="price">6&nbsp;900&nbsp;Kč<small>Jednorázově. Platíte až ve chvíli, kdy web běží na vaší adrese a jste s ním spokojený.</small></p>
+      <p id="offerContact">Stačí mi odpovědět na e-mail uvedený v dopise. Samuel</p>
+    </div>
+  </div>
+</div>
+
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="#obsah" aria-label="HF Auto, úvod">
+      <span class="brand-mark" aria-hidden="true" style="font-size:18px">HF</span>
+      <span class="brand-name">HF Auto<small>Autoservis, Bubeneč</small></span>
+    </a>
+    <nav class="nav" aria-label="Hlavní">
+      <a href="#sluzby">Služby</a>
+      <a href="#kontrolky">Kontrolky</a>
+      <a href="#objednat">Objednat</a>
+      <a href="#kontakt">Kontakt</a>
+    </nav>
+    <a class="call" href="tel:+420602657180"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 3h3l2 5-2.5 1.5a11 11 0 0 0 7 7L16 14l5 2v3a2 2 0 0 1-2 2A16 16 0 0 1 3 5a2 2 0 0 1 2-2z"/></svg><span class="c-long">602&nbsp;657&nbsp;180</span><span class="c-short">Zavolat</span></a>
+  </div>
+</header>
+
+<main id="obsah">
+  <div class="hero">
+    <div class="wrap hero-grid">
+      <div>
+        <h1>Autoservis a pneuservis v Bubenči</h1>
+        <p class="lead">Opravujeme osobní i lehká užitková auta všech značek. Připravíme a zajistíme STK, přezujeme pneumatiky, naplníme klimatizaci a vyměníme autosklo. Servisujeme i vozy na CNG a LPG.</p>
+        <div class="status" id="status" data-state="open" role="status"><span class="dot" aria-hidden="true"></span><span id="statusText">Po–Čt 8:00–18:00, Pá 8:00–17:00</span></div>
+        <div class="ctas">
+          <a class="btn btn-primary" href="#objednat">Objednat auto do servisu</a>
+          <a class="btn btn-ghost" href="tel:+420602657180">Zavolat 602&nbsp;657&nbsp;180</a>
+        </div>
+        <p class="addr">Papírenská 180/1, Praha 6 – Bubeneč</p>
+      </div>
+      <div class="sign-wrap" aria-hidden="true">
+        <div class="sign">
+          <span class="screw tl"></span><span class="screw tr"></span><span class="screw bl"></span><span class="screw br"></span>
+          <span class="chip"></span>
+          <div class="sign-top">AUTOSERVIS A PNEU</div>
+          <div class="sign-main">HF<br>AUTO</div>
+          <div class="sign-bar"></div>
+          <div class="sign-sub"><span>Bubeneč</span><span>Praha 6</span></div>
+        </div>
+      </div>
+    </div>
+    <div class="wrap" style="margin-top:clamp(40px,6vw,64px)">
+      <ul class="perks">
+        <li><span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M14.7 6.3a4 4 0 0 0-5.3 5.2L3.5 17.4a1.8 1.8 0 0 0 2.6 2.6l5.9-5.9a4 4 0 0 0 5.2-5.3l-2.4 2.4-2.4-.6-.6-2.4z"/></svg></span><strong>Všechny značky</strong><span>Osobní i lehká užitková auta, od běžného servisu po složitější opravy.</span></li>
+        <li><span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="12" rx="2"/><path d="M7 21h10M12 17v4M7 12l2.5-3 2.5 2 3-4 2 2"/></svg></span><strong>Diagnostika a řídicí jednotky</strong><span>Najdeme závadu a opravíme i nastavení řídicích jednotek.</span></li>
+        <li><span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 21V5a2 2 0 0 1 2-2h6a2 2 0 0 1 2 2v16M3 21h12M7 8h4"/><path d="M14 10h2a2 2 0 0 1 2 2v4a1.5 1.5 0 0 0 3 0V9l-3-3"/></svg></span><strong>CNG a LPG</strong><span>Servisujeme i auta jezdící na plyn.</span></li>
+        <li><span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l2.3 1.6 2.8-.2 1 2.6 2.2 1.7-.9 2.7.9 2.7-2.2 1.7-1 2.6-2.8-.2L12 21l-2.3-1.6-2.8.2-1-2.6-2.2-1.7.9-2.7-.9-2.7 2.2-1.7 1-2.6 2.8.2z"/><path d="M8.7 12.3l2.2 2.2 4.4-4.5"/></svg></span><strong>STK a emise</strong><span>Auto připravíme na technickou kontrolu a STK i emise zajistíme.</span></li>
+      </ul>
+    </div>
+  </div>
+
+  <section id="sluzby" aria-labelledby="h-sluzby">
+    <div class="wrap">
+      <div class="sec-head">
+        <h2 id="h-sluzby">Co u nás opravíme</h2>
+        <p class="lead">Servis a opravy osobních i lehkých užitkových aut všech značek, pneuservis a vše kolem STK.</p>
+      </div>
+      <div class="groups">
+        <details class="group" open>
+          <summary><h3>Servis a opravy</h3><span class="cnt">5 služeb</span><svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></summary>
+          <ul>
+            <li>Opravy osobních a lehkých užitkových aut všech značek</li>
+            <li>Diagnostika závad</li>
+            <li>Opravy a nastavení řídicích jednotek</li>
+            <li>Servis vozů na CNG a LPG</li>
+            <li>Dekarbonizace motoru</li>
+          </ul>
+        </details>
+        <details class="group" open>
+          <summary><h3>Pneuservis</h3><span class="cnt">2 služby</span><svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></summary>
+          <ul>
+            <li>Výměna a montáž pneumatik</li>
+            <li>Sezónní přezutí letních a zimních pneumatik</li>
+          </ul>
+        </details>
+        <details class="group" open>
+          <summary><h3>STK a emise</h3><span class="cnt">2 služby</span><svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></summary>
+          <ul>
+            <li>Příprava auta na STK</li>
+            <li>Zajištění STK a měření emisí</li>
+          </ul>
+        </details>
+        <details class="group" open>
+          <summary><h3>Karoserie a skla</h3><span class="cnt">2 služby</span><svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></summary>
+          <ul>
+            <li>Karosářské a klempířské práce</li>
+            <li>Výměna a montáž autoskel</li>
+          </ul>
+        </details>
+        <details class="group" open>
+          <summary><h3>Klimatizace a výbava</h3><span class="cnt">2 služby</span><svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></summary>
+          <ul>
+            <li>Servis, opravy a plnění klimatizací</li>
+            <li>Montáž tažných zařízení</li>
+          </ul>
+        </details>
+      </div>
+      <div class="extras">
+        <div class="extra">
+          <h3>Užitková auta i firemní vozy</h3>
+          <p>Kromě osobních aut se staráme i o lehké užitkové vozy. Servis, pneumatiky i STK vyřešíte na jednom místě.</p>
+        </div>
+        <div class="extra alt">
+          <h3>Novinka: dekarbonizace motoru</h3>
+          <p>Nově nabízíme dekarbonizaci motoru. Zeptejte se nás na ni při příští návštěvě.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="kontrolky" aria-labelledby="h-kontrolky">
+    <div class="wrap">
+      <div class="sec-head">
+        <h2 id="h-kontrolky">Svítí vám kontrolka?</h2>
+        <p class="lead">Klepněte na kontrolku, která se vám rozsvítila na palubní desce. Řekneme vám, jak moc to spěchá.</p>
+      </div>
+      <div class="cluster">
+        <div class="lamps" role="group" aria-label="Kontrolky">
+          <button class="lamp" type="button" data-k="motor" data-c="amber" aria-pressed="false" aria-controls="lampDetail">
+            <svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 21v12M5 27h5M10 21h6v-4h10v4h4l4 4h3v-4h5v14h-5v-4h-3l-4 4H15l-5-5z"/><path d="M14 13h16M22 13v4"/></svg>
+            Motor
+          </button>
+          <button class="lamp" type="button" data-k="olej" data-c="red" aria-pressed="false" aria-controls="lampDetail">
+            <svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 21h6l4-5h8l3 5 12-4-9 13H13a3 3 0 0 1-3-3z"/><path d="M10 23H5v4h5M21 12h6M24 12v4"/><path d="M42 25s-2.2 3-2.2 4.6a2.2 2.2 0 0 0 4.4 0C44.2 28 42 25 42 25z" fill="currentColor" stroke-width="1.5"/></svg>
+            Olej
+          </button>
+          <button class="lamp" type="button" data-k="baterie" data-c="red" aria-pressed="false" aria-controls="lampDetail">
+            <svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="15" width="36" height="23" rx="3"/><path d="M12 15v-4h7v4M29 15v-4h7v4M12 26.5h8M28 26.5h8M32 22.5v8"/></svg>
+            Dobíjení
+          </button>
+          <button class="lamp" type="button" data-k="teplota" data-c="red" aria-pressed="false" aria-controls="lampDetail">
+            <svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 27V10a3 3 0 0 1 6 0v17"/><circle cx="24" cy="31" r="5"/><path d="M27 14h5M27 19h5M27 24h4"/><path d="M5 42c3-2 5.5-2 8.5 0s5.5 2 8.5 0 5.5-2 8.5 0 5.5 2 8.5 0"/></svg>
+            Teplota
+          </button>
+          <button class="lamp" type="button" data-k="brzdy" data-c="red" aria-pressed="false" aria-controls="lampDetail">
+            <svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="24" cy="24" r="11"/><path d="M24 18v8"/><circle cx="24" cy="30.5" r="1.4" fill="currentColor"/><path d="M10 14a14 14 0 0 0 0 20M38 14a14 14 0 0 1 0 20"/></svg>
+            Brzdy
+          </button>
+          <button class="lamp" type="button" data-k="abs" data-c="amber" aria-pressed="false" aria-controls="lampDetail">
+            <svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="24" cy="24" r="12"/><path d="M8 13a15 15 0 0 0 0 22M40 13a15 15 0 0 1 0 22"/><text x="24" y="28" text-anchor="middle" font-family="Arial,sans-serif" font-size="10.5" font-weight="700" fill="currentColor" stroke="none">ABS</text></svg>
+            ABS
+          </button>
+          <button class="lamp" type="button" data-k="pneu" data-c="amber" aria-pressed="false" aria-controls="lampDetail">
+            <svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 10c-3.5 5-4.5 11.5-2.5 19l1 4h25l1-4c2-7.5 1-14-2.5-19"/><path d="M14 33v4M20 33v4M28 33v4M34 33v4"/><path d="M24 15v9"/><circle cx="24" cy="28.5" r="1.4" fill="currentColor"/></svg>
+            Pneumatiky
+          </button>
+          <button class="lamp" type="button" data-k="airbag" data-c="red" aria-pressed="false" aria-controls="lampDetail">
+            <svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="9" r="3.5"/><path d="M12.5 15l2 12h11l2 12"/><path d="M13.5 19.5l8 4"/><path d="M7 13l2.5 18H20"/><circle cx="33" cy="16" r="8"/></svg>
+            Airbag
+          </button>
+          <button class="lamp" type="button" data-k="zhaveni" data-c="amber" aria-pressed="false" aria-controls="lampDetail">
+            <svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 25h5c0-6 6-6 6 0s6 6 6 0 6-6 6 0 6 6 6 0 6-6 6 0h3"/></svg>
+            Žhavení
+          </button>
+        </div>
+        <div class="lamp-detail" id="lampDetail" aria-live="polite">
+          <p class="hint" id="lampHint">Vyberte kontrolku, která vám svítí, a hned uvidíte, co znamená a jestli můžete jet dál.</p>
+          <div id="lampBody" hidden>
+            <span class="urg" id="lampUrg"></span>
+            <h3 id="lampTitle"></h3>
+            <p id="lampText"></p>
+            <a class="btn btn-primary" href="#objednat" id="lampBook">Objednat s touto závadou</a>
+          </div>
+        </div>
+        <p class="note">Je to jen orientační rada. Když si nejste jistí, zavolejte nám na 602&nbsp;657&nbsp;180.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="objednat" aria-labelledby="h-objednat">
+    <div class="wrap book">
+      <div>
+        <div class="sec-head" style="margin-bottom:26px">
+          <h2 id="h-objednat">Objednejte auto do servisu</h2>
+          <p class="lead">Vyplňte, co vaše auto potřebuje. Ozveme se vám a termín potvrdíme.</p>
+        </div>
+        <form id="book" novalidate>
+          <div>
+            <label for="car">Auto</label>
+            <input type="text" id="car" name="car" autocomplete="off" placeholder="např. Škoda Octavia, 2015">
+          </div>
+          <div>
+            <span class="lbl" id="needLbl">Co potřebujete</span>
+            <div class="chips" id="needs" role="group" aria-labelledby="needLbl">
+              <button type="button" aria-pressed="false">Servis</button>
+              <button type="button" aria-pressed="false">Přezutí pneu</button>
+              <button type="button" aria-pressed="false">Autosklo</button>
+              <button type="button" aria-pressed="false">CNG / LPG</button>
+              <button type="button" aria-pressed="false">Klimatizace</button>
+              <button type="button" aria-pressed="false">STK a emise</button>
+              <button type="button" aria-pressed="false">Diagnostika</button>
+              <button type="button" aria-pressed="false">Jiná oprava</button>
+            </div>
+          </div>
+          <div class="row2">
+            <div>
+              <label for="date">Kdy se vám to hodí</label>
+              <input type="date" id="date" name="date">
+            </div>
+            <div>
+              <span class="lbl" id="partLbl">Část dne</span>
+              <div class="seg" role="radiogroup" aria-labelledby="partLbl">
+                <label><input type="radio" name="part" value="dopoledne" checked><span>Dopoledne</span></label>
+                <label><input type="radio" name="part" value="odpoledne"><span>Odpoledne</span></label>
+              </div>
+            </div>
+          </div>
+          <label class="check"><input type="checkbox" id="loan"> Jde o užitkové auto</label>
+          <div class="row2">
+            <div>
+              <label for="name">Jméno</label>
+              <input type="text" id="name" name="name" autocomplete="name">
+            </div>
+            <div>
+              <label for="phone">Telefon</label>
+              <input type="tel" id="phone" name="phone" autocomplete="tel" placeholder="např. 777 123 456">
+            </div>
+          </div>
+          <div>
+            <label for="msg">Co se s autem děje <span class="opt">(nepovinné)</span></label>
+            <textarea id="msg" name="msg" placeholder="Např. při brzdění pískají brzdy, svítí kontrolka motoru…"></textarea>
+          </div>
+          <p class="privacy">Údaje použijeme jen k vyřízení objednávky.</p>
+          <p class="form-err" id="formErr" role="alert" hidden></p>
+          <div><button class="btn btn-primary" type="submit">Odeslat objednávku</button></div>
+        </form>
+        <div class="sent" id="sent" hidden tabindex="-1">
+          <h3>Objednávka je odeslaná</h3>
+          <p id="sentText"></p>
+          <p class="note">V této ukázce se objednávka nikam neodesílá.</p>
+        </div>
+      </div>
+      <aside class="side" aria-label="Jak objednávka probíhá">
+        <h3>Jak to probíhá</h3>
+        <ol>
+          <li>Pošlete objednávku nebo zavoláte.</li>
+          <li>Ozveme se a potvrdíme termín.</li>
+          <li>Domluvíme rozsah a cenu opravy.</li>
+          <li>Opravíme a předáme auto.</li>
+        </ol>
+        <a class="call" href="tel:+420602657180"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 3h3l2 5-2.5 1.5a11 11 0 0 0 7 7L16 14l5 2v3a2 2 0 0 1-2 2A16 16 0 0 1 3 5a2 2 0 0 1 2-2z"/></svg>Raději zavolám</a>
+      </aside>
+    </div>
+  </section>
+
+  <section id="otazky" aria-labelledby="h-otazky">
+    <div class="wrap">
+      <div class="sec-head">
+        <h2 id="h-otazky">Na co se zákazníci ptají</h2>
+      </div>
+      <div class="faq">
+        <details><summary>Opravujete auta všech značek?</summary><p>Ano. Opravujeme osobní i lehká užitková auta všech značek.</p></details>
+        <details><summary>Musím se předem objednat?</summary><p>Nejlépe ano. Pošlete objednávku přes formulář nebo zavolejte a domluvíme termín.</p></details>
+        <details><summary>Vyřídíte i STK a emise?</summary><p>Ano. Auto na technickou kontrolu připravíme a STK i měření emisí zajistíme.</p></details>
+        <details><summary>Servisujete auta na plyn?</summary><p>Ano, staráme se o vozy na CNG i LPG.</p></details>
+        <details><summary>Vyměníte i autosklo?</summary><p>Ano. Autoskla měníme a montujeme.</p></details>
+        <details><summary>Plníte klimatizace?</summary><p>Ano. Klimatizace servisujeme, opravujeme i plníme.</p></details>
+      </div>
+    </div>
+  </section>
+
+  <section id="kontakt" aria-labelledby="h-kontakt">
+    <div class="wrap contact">
+      <div>
+        <h2 id="h-kontakt">Kde nás najdete</h2>
+        <div class="c-block">
+          <p class="c-label">Adresa</p>
+          <p>HF Auto s.r.o.<br>Papírenská 180/1<br>160 00 Praha 6 – Bubeneč</p>
+        </div>
+        <div class="c-block">
+          <p class="c-label">Telefon</p>
+          <a class="big-phone" href="tel:+420602657180">602&nbsp;657&nbsp;180</a>
+          <p style="margin-top:6px">nebo <a href="tel:+420607614733">607&nbsp;614&nbsp;733</a>, e-mail <a href="mailto:hfauto@seznam.cz">hfauto@seznam.cz</a></p>
+        </div>
+        <div class="c-block">
+          <p class="c-label">Otevírací doba</p>
+          <table id="hours">
+            <tbody>
+              <tr data-d="0"><td>Pondělí</td><td>8:00–18:00</td></tr>
+              <tr data-d="1"><td>Úterý</td><td>8:00–18:00</td></tr>
+              <tr data-d="2"><td>Středa</td><td>8:00–18:00</td></tr>
+              <tr data-d="3"><td>Čtvrtek</td><td>8:00–18:00</td></tr>
+              <tr data-d="4"><td>Pátek</td><td>8:00–17:00</td></tr>
+              <tr data-d="5"><td>Sobota</td><td class="closed">Zavřeno</td></tr>
+              <tr data-d="6"><td>Neděle</td><td class="closed">Zavřeno</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+      <div>
+        <div class="map">
+          <p class="map-fb">Mapa se načítá…<br>Papírenská 180/1, Praha 6</p>
+          <iframe title="Mapa: Papírenská 180/1, Praha 6" loading="lazy" referrerpolicy="no-referrer-when-downgrade" src="https://www.openstreetmap.org/export/embed.html?bbox=14.3940%2C50.1054%2C14.4115%2C50.1130&amp;layer=mapnik&amp;marker=50.10922%2C14.40274"></iframe>
+        </div>
+        <div class="map-links">
+          <a class="btn btn-ghost" href="https://mapy.cz/zakladni?q=Pap%C3%ADrensk%C3%A1%20180%2F1%2C%20Praha%206" target="_blank" rel="noopener">Navigovat v Mapy.cz</a>
+          <a class="btn btn-ghost" href="https://www.google.com/maps/search/?api=1&amp;query=Pap%C3%ADrensk%C3%A1+180%2F1+Praha+6" target="_blank" rel="noopener">Google Maps</a>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<nav class="actbar" id="actbar" aria-label="Rychlé akce">
+  <a class="btn btn-ghost" href="tel:+420602657180">Zavolat</a>
+  <a class="btn btn-primary" href="#objednat">Objednat</a>
+</nav>
+
+<footer>
+  <div class="wrap">
+    <p><strong>HF Auto s.r.o.</strong>, Papírenská 180/1, 160 00 Praha 6 – Bubeneč, <a href="tel:+420602657180">602&nbsp;657&nbsp;180</a>, <a href="mailto:hfauto@seznam.cz">hfauto@seznam.cz</a></p>
+    <p>Toto je neoficiální návrh nového webu, který připravil Samuel Radiměřský. Údaje pocházejí z veřejně dostupných zdrojů a před spuštěním je projdeme s majitelem.</p>
+  </div>
+</footer>
+
+<script>
+(function(){
+  'use strict';
+  var TZ = 'Europe/Prague';
+  // e-mail pro odpověď na nabídku (prázdné = odkaz na dopis)
+  var CONTACT_EMAIL = 'samuelradimersky60@gmail.com';
+  // 0 = pondělí ... 6 = neděle; minuty od půlnoci
+  var HOURS = [
+    [[480,1080]],[[480,1080]],[[480,1080]],[[480,1080]],[[480,1020]], null, null
+  ];
+  var LOC = ['v pondělí','v úterý','ve středu','ve čtvrtek','v pátek','v sobotu','v neděli'];
+  var DAYS = ['pondělí','úterý','středa','čtvrtek','pátek','sobota','neděle'];
+
+  function nb(s){ return s.replace(/(^|[\s(„])([kKsSvVzZoOuUaAiI])\s/g, '$1$2 '); }
+
+  function pragueNow(){
+    var p = {};
+    new Intl.DateTimeFormat('en-GB',{timeZone:TZ,weekday:'short',year:'numeric',month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit',hourCycle:'h23'})
+      .formatToParts(new Date()).forEach(function(x){ p[x.type]=x.value; });
+    var dow = ['Mon','Tue','Wed','Thu','Fri','Sat','Sun'].indexOf(p.weekday);
+    return { dow:dow, min:(+p.hour)*60 + (+p.minute), y:+p.year, m:+p.month, d:+p.day };
+  }
+  function hm(min){ return Math.floor(min/60) + ':' + ('0'+(min%60)).slice(-2); }
+
+  function prep(min){ var h=Math.floor(min/60); return [2,3,4,12,13,14,22,23].indexOf(h)>-1 ? 've' : 'v'; }
+
+  function nextOpening(now){
+    for (var i=1;i<=7;i++){
+      var d=(now.dow+i)%7;
+      if (HOURS[d]){ var o=HOURS[d][0][0]; return (i===1 ? 'zítra' : LOC[d]) + ' ' + prep(o) + ' ' + hm(o); }
+    }
+    return '';
+  }
+
+  function updateStatus(){
+    var now = pragueNow(), el = document.getElementById('status'), tx = document.getElementById('statusText');
+    var h = HOURS[now.dow], state='closed', text=null;
+    if (h){
+      for (var i=0;i<h.length;i++){
+        var r=h[i];
+        if (now.min < r[0]){
+          if (i===0) text = 'Zavřeno, otevíráme dnes ' + prep(r[0]) + ' ' + hm(r[0]);
+          else { state='lunch'; text = 'Polední pauza, otevíráme ' + prep(r[0]) + ' ' + hm(r[0]); }
+          break;
+        }
+        if (now.min < r[1]){
+          state='open';
+          text = (i < h.length-1) ? 'Otevřeno, ' + prep(r[1]) + ' ' + hm(r[1]) + ' pauza na oběd' : 'Otevřeno do ' + hm(r[1]);
+          break;
+        }
+      }
+    }
+    if (!text) text = 'Zavřeno, otevíráme ' + nextOpening(now);
+    el.setAttribute('data-state', state);
+    tx.textContent = nb(text);
+    var rows = document.querySelectorAll('#hours tr');
+    for (var k=0;k<rows.length;k++) rows[k].classList.toggle('today', +rows[k].getAttribute('data-d')===now.dow);
+  }
+
+  // ---- kontrolky
+  var LAMPS = {
+    motor:{t:'Kontrolka motoru',n:'kontrolka motoru',u:'amber',ul:'Přijeďte co nejdřív',x:'Řídicí jednotka našla závadu motoru nebo emisí. Když kontrolka jen svítí, jezděte klidně a přijeďte na diagnostiku, zjistíme přesnou příčinu. Když bliká, jezděte co nejméně a zavolejte nám, hrozí poškození katalyzátoru.'},
+    olej:{t:'Tlak oleje',n:'kontrolka tlaku oleje',u:'red',ul:'Zastavte',x:'Motor nemá dostatečný tlak oleje. Co nejdřív bezpečně zastavte a vypněte motor, další jízda ho může zničit. Zavolejte nám a domluvíme, jak dál.'},
+    baterie:{t:'Dobíjení',n:'kontrolka dobíjení',u:'red',ul:'Jeďte rovnou do servisu',x:'Alternátor nedobíjí baterii a auto pojede jen do jejího vybití. Vypněte rádio, vyhřívání a klimatizaci, hlídejte teplotu motoru a jeďte rovnou k nám. Startéry a alternátory opravujeme.'},
+    teplota:{t:'Teplota motoru',n:'kontrolka teploty motoru',u:'red',ul:'Zastavte',x:'Motor se přehřívá. Bezpečně zastavte, vypněte motor a nechte ho vychladnout. Víčko chladiče na horkém motoru neotvírejte, kapalina je pod tlakem. Opravíme chlazení a vyměníme kapaliny.'},
+    brzdy:{t:'Brzdy',n:'kontrolka brzd',u:'red',ul:'Nejezděte',x:'Pokud kontrolka svítí i po povolení ruční brzdy, může být v systému málo brzdové kapaliny nebo je závada na brzdách. S autem dál nejezděte a zavolejte nám.'},
+    pneu:{t:'Tlak v pneumatikách',n:'kontrolka tlaku v pneumatikách',u:'amber',ul:'Zkontrolujte tlak',x:'Některá pneumatika má nízký tlak. Zpomalte, zastavte na nejbližší pumpě a tlak zkontrolujte a dohustěte. Když tlak znovu klesá, pneumatiku opravíme nebo vyměníme.'},
+    airbag:{t:'Airbag',n:'kontrolka airbagu',u:'red',ul:'Přijeďte co nejdřív',x:'Systém airbagů nebo předpínačů pásů hlásí závadu. Auto jede normálně, ale airbagy se při nehodě nemusí otevřít. Přijeďte co nejdřív na diagnostiku.'},
+    zhaveni:{t:'Žhavení (diesel)',n:'kontrolka žhavení',u:'amber',ul:'Když bliká, přijeďte',x:'U dieselu se kontrolka po otočení klíčem na chvíli rozsvítí a pak zhasne, to je v pořádku. Když svítí dál nebo bliká za jízdy, motor hlásí závadu. Jezděte opatrně a přijeďte na diagnostiku.'},
+    abs:{t:'ABS',n:'kontrolka ABS',u:'amber',ul:'Jeďte opatrně do servisu',x:'Systém ABS je mimo provoz. Brzdy fungují, ale při prudkém brzdění se mohou kola zablokovat. Jezděte opatrně, s větším odstupem, a přijeďte na diagnostiku.'}
+  };
+  var chosenLamp = null;
+  var lampBtns = document.querySelectorAll('.lamp');
+  for (var i=0;i<lampBtns.length;i++){
+    lampBtns[i].addEventListener('click', function(){
+      var k=this.getAttribute('data-k'), L=LAMPS[k];
+      for (var j=0;j<lampBtns.length;j++) lampBtns[j].setAttribute('aria-pressed', lampBtns[j]===this ? 'true':'false');
+      chosenLamp = k;
+      document.getElementById('lampHint').hidden = true;
+      document.getElementById('lampBody').hidden = false;
+      var u=document.getElementById('lampUrg'); u.className='urg '+L.u; u.textContent=L.ul;
+      document.getElementById('lampTitle').textContent = L.t;
+      document.getElementById('lampText').textContent = nb(L.x);
+      if (window.matchMedia('(max-width:860px)').matches){
+        var rm = window.matchMedia('(prefers-reduced-motion:reduce)').matches;
+        document.getElementById('lampDetail').scrollIntoView({block:'nearest',behavior:rm?'auto':'smooth'});
+      }
+    });
+  }
+  document.getElementById('lampBook').addEventListener('click', function(){
+    if (!chosenLamp) return;
+    var msg = document.getElementById('msg');
+    var line = 'Svítí ' + LAMPS[chosenLamp].n + '.';
+    if (msg.value.indexOf(line) === -1) msg.value = (msg.value ? msg.value + '\n' : '') + line;
+    var chips = document.querySelectorAll('#needs button');
+    for (var c=0;c<chips.length;c++) if (chips[c].textContent==='Diagnostika') chips[c].setAttribute('aria-pressed','true');
+  });
+
+  // ---- objednávka
+  var chipBtns = document.querySelectorAll('#needs button');
+  for (var c=0;c<chipBtns.length;c++){
+    chipBtns[c].addEventListener('click', function(){
+      this.setAttribute('aria-pressed', this.getAttribute('aria-pressed')==='true' ? 'false':'true');
+      document.getElementById('needs').classList.remove('err');
+    });
+  }
+  function iso(y,m,d){ return y+'-'+('0'+m).slice(-2)+'-'+('0'+d).slice(-2); }
+  function addDays(y,m,d,n){ var t=new Date(Date.UTC(y,m-1,d+n)); return {y:t.getUTCFullYear(),m:t.getUTCMonth()+1,d:t.getUTCDate(),dow:(t.getUTCDay()+6)%7}; }
+  var now0 = pragueNow(), first = addDays(now0.y,now0.m,now0.d,1);
+  while (!HOURS[first.dow]) first = addDays(first.y,first.m,first.d,1);
+  var dateEl = document.getElementById('date');
+  dateEl.min = iso(first.y,first.m,first.d);
+  var maxD = addDays(now0.y,now0.m,now0.d,120); dateEl.max = iso(maxD.y,maxD.m,maxD.d);
+
+  function parseISO(v){ var a=v.split('-'); if(a.length!==3) return null; var t=new Date(Date.UTC(+a[0],+a[1]-1,+a[2])); return isNaN(t)?null:{y:+a[0],m:+a[1],d:+a[2],dow:(t.getUTCDay()+6)%7}; }
+  function niceDate(o){ return LOC[o.dow] + ' ' + o.d + '. ' + o.m + '.'; }
+  function nomDate(o){ return DAYS[o.dow] + ' ' + o.d + '. ' + o.m + '.'; }
+
+  var form = document.getElementById('book'), err = document.getElementById('formErr');
+  function fail(msg, el){
+    err.textContent = nb(msg); err.hidden = false;
+    if (el){ el.setAttribute('aria-invalid','true'); if (el.focus) el.focus(); }
+  }
+  ['car','date','name','phone'].forEach(function(id){
+    document.getElementById(id).addEventListener('input', function(){ this.removeAttribute('aria-invalid'); err.hidden=true; });
+  });
+  form.addEventListener('submit', function(e){
+    e.preventDefault(); err.hidden = true;
+    var car=document.getElementById('car'), name=document.getElementById('name'), phone=document.getElementById('phone'), msg=document.getElementById('msg');
+    var needs=[].filter.call(chipBtns,function(b){return b.getAttribute('aria-pressed')==='true';}).map(function(b){return b.textContent.toLowerCase();});
+    if (!car.value.trim()) return fail('Napište, o jaké auto jde.', car);
+    if (!needs.length && !msg.value.trim()){ document.getElementById('needs').classList.add('err'); return fail('Vyberte, co auto potřebuje, nebo to popište do poznámky.', chipBtns[0]); }
+    var dv = dateEl.value, d = dv ? parseISO(dv) : null;
+    if (!d) return fail('Vyberte den, kdy se vám to hodí.', dateEl);
+    if (dv < dateEl.min) return fail('Nejbližší volný termín je ' + nomDate(parseISO(dateEl.min)), dateEl);
+    if (!HOURS[d.dow]) return fail('O víkendu máme zavřeno. Vyberte prosím pracovní den.', dateEl);
+    if (!name.value.trim()) return fail('Napište své jméno.', name);
+    var digits = phone.value.replace(/[\s\-\/]/g,'');
+    if (!/^(\+?420|00420)?[1-9]\d{8}$/.test(digits)) return fail('Zkontrolujte telefon, potřebujeme ho kvůli potvrzení termínu.', phone);
+    var part = form.querySelector('input[name=part]:checked').value;
+    var loan = document.getElementById('loan').checked;
+    var what = needs.length ? needs.join(', ') : 'oprava podle poznámky';
+    var t = 'Děkujeme za objednávku. Auto ' + car.value.trim() + ' (' + what + ') chcete přivézt ' + niceDate(d) + ' ' + part + '.' +
+      (loan ? ' Poznamenali jsme si, že jde o užitkové auto.' : '') + ' Termín vám potvrdíme na čísle ' + phone.value.trim() + '.';
+    document.getElementById('sentText').textContent = nb(t);
+    form.hidden = true;
+    var s=document.getElementById('sent'); s.hidden=false; s.focus();
+  });
+
+  // pevné mezery za jednopísmennými předložkami v textu stránky
+  var walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT, { acceptNode:function(n){ return /^(SCRIPT|STYLE|TEXTAREA)$/.test(n.parentNode.nodeName) ? NodeFilter.FILTER_REJECT : NodeFilter.FILTER_ACCEPT; } });
+  var n; while ((n = walker.nextNode())) { var v=n.nodeValue, r=nb(v); if (r!==v) n.nodeValue=r; }
+
+  // nabídka pro majitele
+  var offerBtn=document.getElementById('offerBtn'), offer=document.getElementById('offer');
+  offerBtn.addEventListener('click', function(){
+    var open = offer.hidden; offer.hidden = !open;
+    offerBtn.setAttribute('aria-expanded', open ? 'true':'false');
+    offerBtn.textContent = open ? 'Skrýt nabídku' : 'Co nabízím';
+  });
+  if (CONTACT_EMAIL){
+    var oc=document.getElementById('offerContact');
+    oc.textContent='';
+    var a=document.createElement('a'); a.className='btn btn-primary'; a.href='mailto:'+CONTACT_EMAIL+'?subject='+encodeURIComponent('Nový web pro HF Auto'); a.textContent='Napsat Samuelovi';
+    oc.appendChild(a);
+  }
+
+  // služby: na mobilu rozbalovací skupiny, na počítači vždy otevřené
+  var mq = window.matchMedia('(max-width:860px)'), groupsEl = document.querySelectorAll('.group');
+  function setGroups(){
+    for (var g=0; g<groupsEl.length; g++) groupsEl[g].open = mq.matches ? g===0 : true;
+  }
+  setGroups();
+  if (mq.addEventListener) mq.addEventListener('change', setGroups);
+  document.querySelectorAll('.group summary').forEach(function(sm){
+    sm.addEventListener('click', function(e){ if (!mq.matches) e.preventDefault(); });
+  });
+
+  // spodní lišta zmizí, když je na obrazovce formulář nebo zápatí
+  if ('IntersectionObserver' in window){
+    var bar=document.getElementById('actbar'), seen=new Set();
+    var io=new IntersectionObserver(function(es){
+      es.forEach(function(e){ if(e.isIntersecting) seen.add(e.target); else seen.delete(e.target); });
+      bar.classList.toggle('away', seen.size>0);
+    });
+    io.observe(document.getElementById('objednat')); io.observe(document.querySelector('footer')); io.observe(document.getElementById('offer'));
+  }
+
+  updateStatus();
+  setInterval(updateStatus, 30000);
+})();
+</script>
+</body>
+</html>
