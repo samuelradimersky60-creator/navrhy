@@ -698,17 +698,22 @@ footer a{color:#fff}
 
   function prep(min){ var h=Math.floor(min/60); return [2,3,4,12,13,14,22,23].indexOf(h)>-1 ? 've' : 'v'; }
 
+  // státní svátky: v tyto dny je zavřeno
+  var HOLI_FIXED = ['01-01','05-01','05-08','07-05','07-06','09-28','10-28','11-17','12-24','12-25','12-26'];
+  var HOLI_DATES = ['2027-03-26','2027-03-29','2028-04-14','2028-04-17'];
+  function isHol(o){ var md=('0'+o.m).slice(-2)+'-'+('0'+o.d).slice(-2); return HOLI_FIXED.indexOf(md)>-1 || HOLI_DATES.indexOf(o.y+'-'+md)>-1; }
+  function plusDays(y,m,d,n){ var t=new Date(Date.UTC(y,m-1,d+n)); return {y:t.getUTCFullYear(),m:t.getUTCMonth()+1,d:t.getUTCDate(),dow:(t.getUTCDay()+6)%7}; }
   function nextOpening(now){
-    for (var i=1;i<=7;i++){
-      var d=(now.dow+i)%7;
-      if (HOURS[d]){ var o=HOURS[d][0][0]; return (i===1 ? 'zítra' : LOC[d]) + ' ' + prep(o) + ' ' + hm(o); }
+    for (var i=1;i<=14;i++){
+      var dd=plusDays(now.y,now.m,now.d,i), d=dd.dow;
+      if (HOURS[d] && !isHol(dd)){ var o=HOURS[d][0][0]; return (i===1 ? 'zítra' : LOC[d] + (i>6 ? ' ' + dd.d + '. ' + dd.m + '.' : '')) + ' ' + prep(o) + ' ' + hm(o); }
     }
     return '';
   }
 
   function updateStatus(){
     var now = pragueNow(), el = document.getElementById('status'), tx = document.getElementById('statusText');
-    var h = HOURS[now.dow], state='closed', text=null;
+    var h = isHol(now) ? null : HOURS[now.dow], state='closed', text=null;
     if (h){
       for (var i=0;i<h.length;i++){
         var r=h[i];
@@ -781,7 +786,7 @@ footer a{color:#fff}
   function iso(y,m,d){ return y+'-'+('0'+m).slice(-2)+'-'+('0'+d).slice(-2); }
   function addDays(y,m,d,n){ var t=new Date(Date.UTC(y,m-1,d+n)); return {y:t.getUTCFullYear(),m:t.getUTCMonth()+1,d:t.getUTCDate(),dow:(t.getUTCDay()+6)%7}; }
   var now0 = pragueNow(), first = addDays(now0.y,now0.m,now0.d,1);
-  while (!HOURS[first.dow]) first = addDays(first.y,first.m,first.d,1);
+  while (!HOURS[first.dow] || isHol(first)) first = addDays(first.y,first.m,first.d,1);
   var dateEl = document.getElementById('date');
   dateEl.min = iso(first.y,first.m,first.d);
   var maxD = addDays(now0.y,now0.m,now0.d,120); dateEl.max = iso(maxD.y,maxD.m,maxD.d);
@@ -798,16 +803,18 @@ footer a{color:#fff}
   ['car','date','name','phone'].forEach(function(id){
     document.getElementById(id).addEventListener('input', function(){ this.removeAttribute('aria-invalid'); err.hidden=true; });
   });
+  function fmtPhone(dg){ var m=dg.match(/^(\+?420|00420)?(\d{3})(\d{3})(\d{3})$/); return m ? (m[1] ? '+420 ' : '') + m[2]+' '+m[3]+' '+m[4] : dg; }
   form.addEventListener('submit', function(e){
     e.preventDefault(); err.hidden = true;
     var car=document.getElementById('car'), name=document.getElementById('name'), phone=document.getElementById('phone'), msg=document.getElementById('msg');
-    var needs=[].filter.call(chipBtns,function(b){return b.getAttribute('aria-pressed')==='true';}).map(function(b){return b.textContent.toLowerCase();});
+    var needs=[].filter.call(chipBtns,function(b){return b.getAttribute('aria-pressed')==='true';}).map(function(b){ var t=b.textContent, two=t.slice(0,2); return (two===two.toUpperCase() && two!==two.toLowerCase()) ? t : t.charAt(0).toLowerCase()+t.slice(1); });
     if (!car.value.trim()) return fail('Napište, o jaké auto jde.', car);
     if (!needs.length && !msg.value.trim()){ document.getElementById('needs').classList.add('err'); return fail('Vyberte, co auto potřebuje, nebo to popište do poznámky.', chipBtns[0]); }
     var dv = dateEl.value, d = dv ? parseISO(dv) : null;
     if (!d) return fail('Vyberte den, kdy se vám to hodí.', dateEl);
     if (dv < dateEl.min) return fail('Nejbližší volný termín je ' + nomDate(parseISO(dateEl.min)), dateEl);
     if (!HOURS[d.dow]) return fail('O víkendu máme zavřeno. Vyberte prosím pracovní den.', dateEl);
+    if (isHol(d)){ var hd=niceDate(d); return fail(hd.charAt(0).toUpperCase()+hd.slice(1)+' je svátek a máme zavřeno. Vyberte prosím jiný den.', dateEl); }
     if (!name.value.trim()) return fail('Napište své jméno.', name);
     var digits = phone.value.replace(/[\s\-\/]/g,'');
     if (!/^(\+?420|00420)?[1-9]\d{8}$/.test(digits)) return fail('Zkontrolujte telefon, potřebujeme ho kvůli potvrzení termínu.', phone);
@@ -815,7 +822,7 @@ footer a{color:#fff}
     var loan = document.getElementById('loan').checked;
     var what = needs.length ? needs.join(', ') : 'oprava podle poznámky';
     var t = 'Děkujeme za objednávku. Auto ' + car.value.trim() + ' (' + what + ') chcete přivézt ' + niceDate(d) + ' ' + part + '.' +
-      (loan ? ' Poznamenali jsme si, že jde o užitkové auto.' : '') + ' Termín vám potvrdíme na čísle ' + phone.value.trim() + '.';
+      (loan ? ' Poznamenali jsme si, že jde o užitkové auto.' : '') + ' Termín vám potvrdíme na čísle ' + fmtPhone(digits) + '.';
     document.getElementById('sentText').textContent = nb(t);
     form.hidden = true;
     var s=document.getElementById('sent'); s.hidden=false; s.focus();
