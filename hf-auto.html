@@ -319,6 +319,10 @@ footer{background:var(--footer);color:#C9D1D7;padding:34px 0 40px;font-size:15.5
 footer .wrap{display:grid;gap:10px}
 footer strong{color:#fff}
 footer a{color:#fff}
+.mail-line{display:block;margin-top:14px;font-size:15.5px;line-height:1.5;color:var(--steel)}
+.mail-line strong{color:var(--ink);-webkit-user-select:all;user-select:all;overflow-wrap:anywhere}
+.copy-mail{appearance:none;background:none;border:2px solid var(--link);color:var(--link);font:700 14.5px/1.2 inherit;font-family:inherit;border-radius:999px;padding:6px 12px;margin-left:8px;cursor:pointer;vertical-align:middle}
+@media (hover:hover){.copy-mail:hover{text-decoration:underline;text-underline-offset:3px}}
 </style>
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"AutoRepair","name":"HF Auto s.r.o.","alternateName":"HF Auto – autoservis a pneuservis Praha 6","telephone":"+420602657180","email":"hfauto@seznam.cz","url":"https://www.hfauto.cz/",
@@ -833,6 +837,20 @@ footer a{color:#fff}
     oc.textContent='';
     var a=document.createElement('a'); a.className='btn btn-primary'; a.href='mailto:'+CONTACT_EMAIL+'?subject='+encodeURIComponent('Nový web pro HF Auto'); a.textContent='Napsat Samuelovi';
     oc.appendChild(a);
+    var ml=document.createElement('span'); ml.className='mail-line';
+    ml.appendChild(document.createTextNode('Nebo napište na '));
+    var em=document.createElement('strong'); em.textContent=CONTACT_EMAIL; ml.appendChild(em);
+    var cp=document.createElement('button'); cp.type='button'; cp.className='copy-mail'; cp.textContent='Zkopírovat';
+    cp.addEventListener('click', function(){
+      function done(){ cp.textContent='Zkopírováno ✓'; setTimeout(function(){ cp.textContent='Zkopírovat'; }, 2500); }
+      function fallback(){
+        var t=document.createElement('textarea'); t.value=CONTACT_EMAIL; t.setAttribute('readonly',''); t.style.position='fixed'; t.style.opacity='0';
+        document.body.appendChild(t); t.select(); t.setSelectionRange(0, 99);
+        try{ document.execCommand('copy'); done(); }catch(e){} document.body.removeChild(t);
+      }
+      if (navigator.clipboard && window.isSecureContext){ navigator.clipboard.writeText(CONTACT_EMAIL).then(done, fallback); } else fallback();
+    });
+    ml.appendChild(cp); oc.appendChild(ml);
   }
 
   // služby: na mobilu rozbalovací skupiny, na počítači vždy otevřené
