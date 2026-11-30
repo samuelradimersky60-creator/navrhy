@@ -111,9 +111,13 @@ p{margin:0}
 @media (max-width:860px){
   .top .wrap{flex-wrap:wrap;gap:0 12px;padding-top:8px}
   .call{margin-left:auto}
-  .nav{order:3;width:100%;margin:6px -10px 4px;overflow-x:auto;scrollbar-width:none}
+  .nav{order:3;width:calc(100% + 20px);margin:6px -10px 4px;overflow-x:auto;scrollbar-width:none}
   .nav::-webkit-scrollbar{display:none}
   .nav a{flex:none;padding:8px 10px}
+}
+@media (max-width:374px){
+  .nav{gap:0;justify-content:space-between}
+  .nav a{padding:8px 7px;font-size:15px}
 }
 @media (max-width:460px){
   .top .wrap{padding-left:16px;padding-right:16px}
@@ -148,7 +152,7 @@ p{margin:0}
   background:radial-gradient(130% 100% at 18% 8%,#2F7D5E 0%,var(--cobalt) 46%,var(--cobalt-deep) 100%);
   box-shadow:inset 0 0 0 7px var(--cobalt-deep),inset 0 0 0 11px #F7F9FB,inset 0 0 0 13px rgba(0,0,0,.12),0 30px 50px -28px rgba(20,61,45,.75),0 2px 0 rgba(0,0,0,.08);
   transform:rotate(-1.2deg)}
-.sign::after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;background:linear-gradient(112deg,rgba(255,255,255,.17) 0 21%,rgba(255,255,255,0) 21.4%)}
+.sign::after{content:"";position:absolute;top:0;right:0;bottom:0;left:0;border-radius:inherit;pointer-events:none;background:linear-gradient(112deg,rgba(255,255,255,.17) 0 21%,rgba(255,255,255,0) 21.4%)}
 .chip{position:absolute;right:15%;bottom:9px;width:26px;height:9px;background:#0B2219;border-radius:46% 54% 60% 40%/60% 45% 55% 40%;box-shadow:inset 1px 1px 0 rgba(255,255,255,.12)}
 .screw{position:absolute;width:13px;height:13px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff 0,#C9CED3 35%,#7C858D 100%);box-shadow:0 1px 1px rgba(0,0,0,.35)}
 .screw::after{content:"";position:absolute;left:2px;right:2px;top:5.5px;height:2px;background:#5D656C;transform:rotate(var(--r,35deg))}
@@ -248,12 +252,12 @@ input:focus,textarea:focus{outline:none;border-color:var(--cobalt);box-shadow:0 
 .chips button[aria-pressed="true"]{background:var(--cobalt);border-color:var(--cobalt);color:#fff}
 .chips.err button{border-color:var(--signal)}
 .seg{display:flex;border:2px solid var(--line);border-radius:10px;overflow:hidden;background:var(--field);min-height:52px}
-.seg label{flex:1;margin:0;display:flex;align-items:center;justify-content:center;cursor:pointer;font-weight:600;position:relative}
+.seg label{flex:1;margin:0;display:flex;cursor:pointer;font-weight:600;position:relative}
+.seg span{flex:1;display:flex;align-items:center;justify-content:center;padding:6px 8px}
 .seg input{position:absolute;opacity:0;pointer-events:none}
 .seg label+label{border-left:2px solid var(--line)}
-.seg input:checked+span{color:#fff}
-.seg label:has(input:checked){background:var(--cobalt);color:#fff}
-.seg label:has(input:focus-visible){outline:3px solid var(--signal);outline-offset:-3px}
+.seg input:checked+span{background:var(--cobalt);color:#fff}
+.seg input:focus-visible+span{outline:3px solid var(--signal);outline-offset:-3px}
 .check{display:flex;gap:10px;align-items:flex-start;font-weight:500;cursor:pointer;margin:0}
 .check input{width:22px;height:22px;margin:2px 0 0;accent-color:var(--cobalt);flex:none}
 .form-err{color:#A11E15;font-weight:600}
@@ -280,7 +284,7 @@ input:focus,textarea:focus{outline:none;border-color:var(--cobalt);box-shadow:0 
 
 /* contact */
 #kontakt{background:var(--paper);border-top:1px solid var(--line)}
-.map-fb{position:absolute;inset:0;display:grid;place-items:center;text-align:center;padding:20px;color:var(--steel);font-weight:600}
+.map-fb{position:absolute;top:0;right:0;bottom:0;left:0;display:grid;place-items:center;text-align:center;padding:20px;color:var(--steel);font-weight:600}
 .map iframe{position:relative}
 .contact{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(24px,5vw,56px);align-items:start}
 .big-phone{display:inline-block;font:800 clamp(34px,5vw,46px)/1 var(--head);color:var(--ink);text-decoration:none;margin-top:6px}
@@ -297,6 +301,7 @@ tr.today td:first-child{padding-left:10px;border-left:4px solid var(--signal)}
 .closed{color:var(--steel)}
 .map{border-radius:18px;overflow:hidden;border:2px solid var(--ink);background:#DDE3E7;aspect-ratio:4/3;position:relative}
 .map iframe{width:100%;height:100%;border:0}
+@supports not (aspect-ratio:4/3){.map{height:300px}}
 .map-links{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}
 @media (max-width:860px){.contact{grid-template-columns:1fr}}
 
@@ -345,8 +350,8 @@ footer a{color:#fff}
         <li>Objednávka do servisu přes web, zákazníci se nemusí dovolávat</li>
         <li>Přehled všech služeb včetně dekarbonizace motoru a pojistných událostí</li>
         <li>Funguje skvěle na mobilu a otevírací dobu pochopí i Google</li>
-        <li>Všechny služby přehledně na jednom místě, i s novinkou o dekarbonizaci</li>
-        <li>2 kola úprav podle vašich přání a 30 dní drobných změn zdarma</li>
+        <li>Žádné měsíční poplatky za web</li>
+        <li>2&nbsp;kola úprav podle vašich přání a 30&nbsp;dní drobných změn zdarma</li>
       </ul>
     </div>
     <div>
@@ -415,7 +420,7 @@ footer a{color:#fff}
       </div>
       <div class="groups">
         <details class="group" open>
-          <summary><h3>Servis a opravy</h3><span class="cnt">7 služeb</span><svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></summary>
+          <summary><h3>Servis a opravy</h3><span class="cnt">7&nbsp;služeb</span><svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></summary>
           <ul>
             <li>Servisní prohlídky, výměna oleje, filtrů a kapalin</li>
             <li>Brzdy, podvozek a pérování</li>
@@ -427,7 +432,7 @@ footer a{color:#fff}
           </ul>
         </details>
         <details class="group" open>
-          <summary><h3>Pneuservis</h3><span class="cnt">3 služby</span><svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></summary>
+          <summary><h3>Pneuservis</h3><span class="cnt">3&nbsp;služby</span><svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></summary>
           <ul>
             <li>Přezutí a vyvážení pneumatik osobních i užitkových aut</li>
             <li>Dodání pneumatik a disků, ocelových i hliníkových</li>
@@ -435,14 +440,14 @@ footer a{color:#fff}
           </ul>
         </details>
         <details class="group" open>
-          <summary><h3>STK a emise</h3><span class="cnt">2 služby</span><svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></summary>
+          <summary><h3>STK a emise</h3><span class="cnt">2&nbsp;služby</span><svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></summary>
           <ul>
             <li>Příprava auta na STK</li>
             <li>Zajištění STK a měření emisí</li>
           </ul>
         </details>
         <details class="group" open>
-          <summary><h3>Karoserie a skla</h3><span class="cnt">4 služby</span><svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></summary>
+          <summary><h3>Karoserie a skla</h3><span class="cnt">4&nbsp;služby</span><svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></summary>
           <ul>
             <li>Karosářské a klempířské práce</li>
             <li>Vyřízení pojistných událostí</li>
@@ -451,7 +456,7 @@ footer a{color:#fff}
           </ul>
         </details>
         <details class="group" open>
-          <summary><h3>Klimatizace a výbava</h3><span class="cnt">4 služby</span><svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></summary>
+          <summary><h3>Klimatizace a výbava</h3><span class="cnt">4&nbsp;služby</span><svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></summary>
           <ul>
             <li>Plnění a opravy klimatizací</li>
             <li>Montáž tažných zařízení</li>
@@ -630,12 +635,12 @@ footer a{color:#fff}
         <h2 id="h-kontakt">Kde nás najdete</h2>
         <div class="c-block">
           <p class="c-label">Adresa</p>
-          <p>HF Auto s.r.o.<br>Papírenská 180/1 (areál Ergon)<br>160 00 Praha 6 – Bubeneč</p>
+          <p>HF Auto s.r.o.<br>Papírenská 180/1 (areál Ergon)<br>160&nbsp;00 Praha 6 – Bubeneč</p>
         </div>
         <div class="c-block">
           <p class="c-label">Telefon</p>
           <a class="big-phone" href="tel:+420602657180">602&nbsp;657&nbsp;180</a>
-          <p style="margin-top:6px">nebo <a href="tel:+420607614733">607&nbsp;614&nbsp;733</a>, <a href="tel:+420606653890">606&nbsp;653&nbsp;890</a><br>e-mail <a href="mailto:hfauto@seznam.cz">hfauto@seznam.cz</a></p>
+          <p style="margin-top:6px">nebo <a href="tel:+420607614733">607&nbsp;614&nbsp;733</a> a <a href="tel:+420606653890">606&nbsp;653&nbsp;890</a><br>e-mail <a href="mailto:hfauto@seznam.cz">hfauto@seznam.cz</a></p>
         </div>
         <div class="c-block">
           <p class="c-label">Otevírací doba</p>
@@ -673,7 +678,7 @@ footer a{color:#fff}
 
 <footer>
   <div class="wrap">
-    <p><strong>HF Auto s.r.o.</strong>, Papírenská 180/1, 160 00 Praha 6 – Bubeneč, <a href="tel:+420602657180">602&nbsp;657&nbsp;180</a>, <a href="mailto:hfauto@seznam.cz">hfauto@seznam.cz</a></p>
+    <p><strong>HF Auto s.r.o.</strong>, Papírenská 180/1, 160&nbsp;00 Praha 6 – Bubeneč, <a href="tel:+420602657180">602&nbsp;657&nbsp;180</a>, <a href="mailto:hfauto@seznam.cz">hfauto@seznam.cz</a></p>
     <p>Toto je neoficiální návrh nového webu, který připravil Samuel Radiměřský. Údaje pocházejí z veřejně dostupných zdrojů a před spuštěním je projdeme s majitelem.</p>
   </div>
 </footer>
@@ -706,8 +711,14 @@ footer a{color:#fff}
 
   // státní svátky: v tyto dny je zavřeno
   var HOLI_FIXED = ['01-01','05-01','05-08','07-05','07-06','09-28','10-28','11-17','12-24','12-25','12-26'];
-  var HOLI_DATES = ['2027-03-26','2027-03-29','2028-04-14','2028-04-17'];
-  function isHol(o){ var md=('0'+o.m).slice(-2)+'-'+('0'+o.d).slice(-2); return HOLI_FIXED.indexOf(md)>-1 || HOLI_DATES.indexOf(o.y+'-'+md)>-1; }
+  // Velký pátek a Velikonoční pondělí se počítají z data Velikonoc, takže sedí každý rok
+  function easter(y){ var a=y%19,b=Math.floor(y/100),c=y%100,d=Math.floor(b/4),e=b%4,f=Math.floor((b+8)/25),g=Math.floor((b-f+1)/3),h=(19*a+b-d-g+15)%30,i=Math.floor(c/4),k=c%4,l=(32+2*e+2*i-h-k)%7,m=Math.floor((a+11*h+22*l)/451),x=h+l-7*m+114; return {m:Math.floor(x/31),d:(x%31)+1}; }
+  function isHol(o){
+    var md=('0'+o.m).slice(-2)+'-'+('0'+o.d).slice(-2);
+    if (HOLI_FIXED.indexOf(md)>-1) return true;
+    var e=easter(o.y), gf=plusDays(o.y,e.m,e.d,-2), em=plusDays(o.y,e.m,e.d,1);
+    return (o.m===gf.m && o.d===gf.d) || (o.m===em.m && o.d===em.d);
+  }
   function plusDays(y,m,d,n){ var t=new Date(Date.UTC(y,m-1,d+n)); return {y:t.getUTCFullYear(),m:t.getUTCMonth()+1,d:t.getUTCDate(),dow:(t.getUTCDay()+6)%7}; }
   function nextOpening(now){
     for (var i=1;i<=14;i++){
@@ -747,7 +758,7 @@ footer a{color:#fff}
     motor:{t:'Kontrolka motoru',n:'kontrolka motoru',u:'amber',ul:'Přijeďte co nejdřív',x:'Řídicí jednotka našla závadu motoru nebo emisí. Když kontrolka jen svítí, jezděte klidně a přijeďte na diagnostiku, zjistíme přesnou příčinu. Když bliká, jezděte co nejméně a zavolejte nám, hrozí poškození katalyzátoru.'},
     olej:{t:'Tlak oleje',n:'kontrolka tlaku oleje',u:'red',ul:'Zastavte',x:'Motor nemá dostatečný tlak oleje. Co nejdřív bezpečně zastavte a vypněte motor, další jízda ho může zničit. Zavolejte nám a domluvíme, jak dál.'},
     baterie:{t:'Dobíjení',n:'kontrolka dobíjení',u:'red',ul:'Jeďte rovnou do servisu',x:'Alternátor nedobíjí baterii a auto pojede jen do jejího vybití. Vypněte rádio, vyhřívání a klimatizaci, hlídejte teplotu motoru a jeďte rovnou k nám. Závadu najdeme a opravíme.'},
-    teplota:{t:'Teplota motoru',n:'kontrolka teploty motoru',u:'red',ul:'Zastavte',x:'Motor se přehřívá. Bezpečně zastavte, vypněte motor a nechte ho vychladnout. Víčko nádržky s chladicí kapalinou na horkém motoru neotvírejte, kapalina je pod tlakem. Najdeme příčinu a vyměníme kapaliny.'},
+    teplota:{t:'Teplota motoru',n:'kontrolka teploty motoru',u:'red',ul:'Zastavte',x:'Motor se přehřívá. Bezpečně zastavte, vypněte motor a nechte ho vychladnout. Víčko nádržky s chladicí kapalinou na horkém motoru neotvírejte, kapalina je pod tlakem. Najdeme příčinu a závadu opravíme.'},
     brzdy:{t:'Brzdy',n:'kontrolka brzd',u:'red',ul:'Nejezděte',x:'Pokud kontrolka svítí i po povolení ruční brzdy, může být v systému málo brzdové kapaliny nebo je závada na brzdách. S autem dál nejezděte a zavolejte nám.'},
     pneu:{t:'Tlak v pneumatikách',n:'kontrolka tlaku v pneumatikách',u:'amber',ul:'Zkontrolujte tlak',x:'Některá pneumatika má nízký tlak. Zpomalte, zastavte na nejbližší pumpě a tlak zkontrolujte a dohustěte. Když tlak znovu klesá, pneumatiku zkontrolujeme a případně vyměníme.'},
     airbag:{t:'Airbag',n:'kontrolka airbagu',u:'red',ul:'Přijeďte co nejdřív',x:'Systém airbagů nebo předpínačů pásů hlásí závadu. Auto jede normálně, ale airbagy se při nehodě nemusí otevřít. Přijeďte co nejdřív na diagnostiku.'},
