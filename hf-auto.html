@@ -30,6 +30,7 @@
   --field:#fff;
   --raised:#fff;
   --link:#1F5A43;
+  --map-bg:#DDE3E7;
   --detail:#F7F9FA;
   --footer:#23272B;
   --bar:rgba(250,251,251,.96);
@@ -49,6 +50,7 @@
     --field:#20262B;
     --raised:#20262B;
     --link:#8FD6B4;
+    --map-bg:#232B32;
     --detail:#232B32;
     --footer:#0E1114;
     --bar:rgba(26,31,35,.96);
@@ -80,7 +82,7 @@ p{margin:0}
 .proposal{background:var(--cobalt-tint);color:var(--prop-ink);font-size:14.5px;line-height:1.45;padding:9px 22px;text-align:center}
 .proposal strong{font-weight:700}
 
-.proposal button{appearance:none;border:0;background:none;color:inherit;font:inherit;font-weight:700;text-decoration:underline;text-underline-offset:3px;cursor:pointer;padding:2px 4px;margin-left:4px}
+.proposal button{appearance:none;border:0;background:none;color:inherit;font:inherit;font-weight:700;text-decoration:underline;text-underline-offset:3px;cursor:pointer;padding:10px 6px;margin:-8px 0 -8px 2px}
 .offer{background:var(--cobalt-tint);color:var(--ink);border-bottom:1px solid var(--line)}
 .offer .wrap{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,.8fr);gap:20px 48px;padding-top:22px;padding-bottom:28px}
 .offer h2{font-size:clamp(28px,4vw,38px)}
@@ -131,7 +133,8 @@ p{margin:0}
 }
 
 /* hero */
-.hero{padding:clamp(36px,6vw,72px) 0 clamp(40px,6vw,64px)}
+.hero{padding:clamp(36px,6vw,72px) 0 clamp(40px,6vw,64px);overflow-x:hidden}
+@supports (overflow:clip){.hero{overflow-x:clip}}
 .hero-grid{display:grid;grid-template-columns:1.02fr .98fr;gap:clamp(28px,5vw,64px);align-items:center}
 .hero h1{font-size:clamp(46px,7.2vw,82px);font-weight:800;max-width:12ch}
 .hero .lead{color:var(--ink);opacity:.86}
@@ -208,6 +211,12 @@ section{padding:clamp(56px,8vw,96px) 0}
 .extra h3{font-size:27px}
 .extra p{margin-top:8px;opacity:.92;max-width:52ch}
 .extra.alt{background:var(--porcelain);color:var(--ink);border:2px solid var(--ink)}
+.price-list{width:100%;border-collapse:collapse;margin-top:12px;font-size:16px}
+.price-list td{padding:7px 0;border-top:1px solid var(--line);vertical-align:top}
+.price-list td:first-child{width:100%;font-weight:500}
+.price-list td:last-child{text-align:right;font-weight:700;white-space:nowrap;padding-left:12px}
+@media (min-width:761px){.extras{grid-template-areas:"uzit cenik" "dekarb cenik" "prace prace"}.x-uzit{grid-area:uzit}.x-dekarb{grid-area:dekarb}.x-cenik{grid-area:cenik}.x-prace{grid-area:prace}}
+.extra .small{font-size:14.5px;margin-top:10px;color:var(--steel);opacity:1}
 @media (max-width:760px){.extras{grid-template-columns:1fr}}
 
 /* dashboard */
@@ -277,7 +286,7 @@ input:focus,textarea:focus{outline:none;border-color:var(--cobalt);box-shadow:0 
 .faq details:first-of-type{border-top:2px solid var(--ink)}
 .faq summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:16px;padding:18px 0;font:700 clamp(21px,2.6vw,25px)/1.2 var(--head)}
 .faq summary::-webkit-details-marker{display:none}
-.faq summary::after{content:"+";font:600 28px/1 var(--body);color:var(--cobalt);flex:none;width:28px;text-align:center}
+.faq summary::after{content:"+";font:600 28px/1 var(--body);color:var(--link);flex:none;width:28px;text-align:center}
 .faq details[open] summary::after{content:"–"}
 .faq details p{padding:0 0 18px;max-width:64ch;color:var(--ink);opacity:.9}
 .privacy{font-size:14.5px;color:var(--steel);margin-top:-6px}
@@ -299,7 +308,7 @@ td:first-child{padding-left:0;font-weight:600;width:42%}
 tr.today td{background:var(--raised);color:var(--link)}
 tr.today td:first-child{padding-left:10px;border-left:4px solid var(--signal)}
 .closed{color:var(--steel)}
-.map{border-radius:18px;overflow:hidden;border:2px solid var(--ink);background:#DDE3E7;aspect-ratio:4/3;position:relative}
+.map{border-radius:18px;overflow:hidden;border:2px solid var(--ink);background:var(--map-bg);aspect-ratio:4/3;position:relative}
 .map iframe{width:100%;height:100%;border:0}
 @supports not (aspect-ratio:4/3){.map{height:300px}}
 .map-links{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}
@@ -316,7 +325,8 @@ tr.today td:first-child{padding-left:10px;border-left:4px solid var(--signal)}
   .actbar{display:flex;gap:10px;position:fixed;left:0;right:0;bottom:0;z-index:30;padding:10px 14px calc(10px + env(safe-area-inset-bottom));background:var(--bar);border-top:1px solid var(--line);box-shadow:0 -8px 24px -18px rgba(0,0,0,.35);transition:transform .25s}
   .actbar a{flex:1;min-height:50px}
   .actbar.away{transform:translateY(110%)}
-  body{padding-bottom:76px}
+  footer{padding-bottom:calc(40px + 76px)}
+  #lampDetail{scroll-margin-bottom:96px}
 }
 @media (prefers-reduced-motion:reduce){.actbar{transition:none}}
 
@@ -389,7 +399,7 @@ footer a{color:#fff}
           <a class="btn btn-primary" href="#objednat">Objednat auto do servisu</a>
           <a class="btn btn-ghost" href="tel:+420602657180">Zavolat 602&nbsp;657&nbsp;180</a>
         </div>
-        <p class="addr">Papírenská 180/1, Praha 6 – Bubeneč</p>
+        <p class="addr">Papírenská 180/1, Praha&nbsp;6 – Bubeneč</p>
       </div>
       <div class="sign-wrap" aria-hidden="true">
         <div class="sign">
@@ -466,13 +476,30 @@ footer a{color:#fff}
         </details>
       </div>
       <div class="extras">
-        <div class="extra">
-          <h3>Užitková auta i firemní vozy</h3>
+        <div class="extra x-uzit">
+          <h3>Lehká užitková auta</h3>
           <p>Kromě osobních aut se staráme i o lehké užitkové vozy. Servis, pneumatiky i STK vyřešíte na jednom místě.</p>
         </div>
-        <div class="extra alt">
+        <div class="extra alt x-dekarb">
           <h3>Novinka: dekarbonizace motoru</h3>
-          <p>Nově nabízíme dekarbonizaci motoru. Zeptejte se nás na ni při příští návštěvě.</p>
+          <p>Nově nabízíme dekarbonizaci motoru. Odstraňuje z motoru karbonové usazeniny a může pomoct, když motor ztrácí výkon, víc kouří nebo víc spotřebovává. Zeptejte se nás, jestli se hodí i pro vaše auto.</p>
+        </div>
+        <div class="extra alt x-cenik">
+          <h3>Ceník přezutí</h3>
+          <table class="price-list">
+            <tbody>
+              <tr><td>Přezutí a vyvážení 4 kol, disky 13"–16"</td><td>1&nbsp;452&nbsp;Kč</td></tr>
+              <tr><td>Disky 17"–19" a užitková auta</td><td>2&nbsp;178&nbsp;Kč</td></tr>
+              <tr><td>Disky 20" a 21", runflat</td><td>3&nbsp;025&nbsp;Kč</td></tr>
+              <tr><td>Záměna a vyvážení</td><td>1&nbsp;089&nbsp;Kč</td></tr>
+              <tr><td>Programování ventilků</td><td>605&nbsp;Kč</td></tr>
+            </tbody>
+          </table>
+          <p class="small">Cena práce, připočítává se spotřební materiál.</p>
+        </div>
+        <div class="extra x-prace">
+          <h3>Hledáme automechanika</h3>
+          <p>Přijmeme automechanika na hlavní pracovní poměr i na živnostenský list. Zavolejte nám na 602&nbsp;657&nbsp;180 nebo napište na hfauto@seznam.cz.</p>
         </div>
       </div>
     </div>
@@ -620,10 +647,10 @@ footer a{color:#fff}
       </div>
       <div class="faq">
         <details><summary>Opravujete auta všech značek?</summary><p>Ano. Opravujeme osobní i lehká užitková auta všech značek.</p></details>
-        <details><summary>Musím se předem objednat?</summary><p>Nejlépe ano. Pošlete objednávku přes formulář nebo zavolejte a domluvíme termín.</p></details>
+        <details><summary>Jak se objednám?</summary><p>Pošlete objednávku přes formulář, nebo zavolejte na 602&nbsp;657&nbsp;180. Ozveme se vám a termín potvrdíme.</p></details>
         <details><summary>Vyřídíte i STK a emise?</summary><p>Ano. Auto na technickou kontrolu připravíme a STK i měření emisí zajistíme.</p></details>
         <details><summary>Vyřídíte i pojistnou událost?</summary><p>Ano. Opravíme karoserii a pojistnou událost s pojišťovnou vyřídíme za vás.</p></details>
-        <details><summary>Vyměníte i autosklo?</summary><p>Ano. Autoskla měníme a montujeme.</p></details>
+        <details><summary>Vyměníte i autosklo?</summary><p>Ano. Výměnu autoskla zajistíme.</p></details>
         <details><summary>Plníte klimatizace?</summary><p>Ano. Klimatizace servisujeme, opravujeme i plníme.</p></details>
       </div>
     </div>
@@ -635,12 +662,12 @@ footer a{color:#fff}
         <h2 id="h-kontakt">Kde nás najdete</h2>
         <div class="c-block">
           <p class="c-label">Adresa</p>
-          <p>HF Auto s.r.o.<br>Papírenská 180/1 (areál Ergon)<br>160&nbsp;00 Praha 6 – Bubeneč</p>
+          <p>HF Auto s.r.o.<br>Papírenská 180/1 (areál Ergon)<br>160&nbsp;00 Praha&nbsp;6 – Bubeneč</p>
         </div>
         <div class="c-block">
           <p class="c-label">Telefon</p>
           <a class="big-phone" href="tel:+420602657180">602&nbsp;657&nbsp;180</a>
-          <p style="margin-top:6px">nebo <a href="tel:+420607614733">607&nbsp;614&nbsp;733</a> a <a href="tel:+420606653890">606&nbsp;653&nbsp;890</a><br>e-mail <a href="mailto:hfauto@seznam.cz">hfauto@seznam.cz</a></p>
+          <p style="margin-top:6px">nebo <a href="tel:+420607614733">607&nbsp;614&nbsp;733</a> a <a href="tel:+420606653890">606&nbsp;653&nbsp;890</a><br>e-mail <a href="mailto:hfauto@seznam.cz">hfauto@seznam.cz</a><br>Facebook <a href="https://www.facebook.com/hfautoservis" target="_blank" rel="noopener">hfautoservis</a></p>
         </div>
         <div class="c-block">
           <p class="c-label">Otevírací doba</p>
@@ -659,11 +686,11 @@ footer a{color:#fff}
       </div>
       <div>
         <div class="map">
-          <p class="map-fb">Mapa se načítá…<br>Papírenská 180/1, Praha 6</p>
+          <p class="map-fb">Mapa se načítá…<br>Papírenská 180/1, Praha&nbsp;6</p>
           <iframe title="Mapa: Papírenská 180/1, Praha 6" loading="lazy" referrerpolicy="no-referrer-when-downgrade" src="https://www.openstreetmap.org/export/embed.html?bbox=14.3940%2C50.1054%2C14.4115%2C50.1130&amp;layer=mapnik&amp;marker=50.10922%2C14.40274"></iframe>
         </div>
         <div class="map-links">
-          <a class="btn btn-ghost" href="https://mapy.cz/zakladni?q=Pap%C3%ADrensk%C3%A1%20180%2F1%2C%20Praha%206" target="_blank" rel="noopener">Navigovat v Mapy.cz</a>
+          <a class="btn btn-ghost" href="https://mapy.cz/zakladni?q=Pap%C3%ADrensk%C3%A1%20180%2F1%2C%20Praha%206" target="_blank" rel="noopener">Navigovat přes Mapy.cz</a>
           <a class="btn btn-ghost" href="https://www.google.com/maps/search/?api=1&amp;query=Pap%C3%ADrensk%C3%A1+180%2F1+Praha+6" target="_blank" rel="noopener">Google Maps</a>
         </div>
       </div>
@@ -678,7 +705,7 @@ footer a{color:#fff}
 
 <footer>
   <div class="wrap">
-    <p><strong>HF Auto s.r.o.</strong>, Papírenská 180/1, 160&nbsp;00 Praha 6 – Bubeneč, <a href="tel:+420602657180">602&nbsp;657&nbsp;180</a>, <a href="mailto:hfauto@seznam.cz">hfauto@seznam.cz</a></p>
+    <p><strong>HF Auto s.r.o.</strong>, Papírenská 180/1, 160&nbsp;00 Praha&nbsp;6 – Bubeneč, <a href="tel:+420602657180">602&nbsp;657&nbsp;180</a>, <a href="mailto:hfauto@seznam.cz">hfauto@seznam.cz</a></p>
     <p>Toto je neoficiální návrh nového webu, který připravil Samuel Radiměřský. Údaje pocházejí z veřejně dostupných zdrojů a před spuštěním je projdeme s majitelem.</p>
   </div>
 </footer>
@@ -750,7 +777,8 @@ footer a{color:#fff}
     el.setAttribute('data-state', state);
     tx.textContent = nb(text);
     var rows = document.querySelectorAll('#hours tr');
-    for (var k=0;k<rows.length;k++) rows[k].classList.toggle('today', +rows[k].getAttribute('data-d')===now.dow);
+    var hol = isHol(now);
+    for (var k=0;k<rows.length;k++) rows[k].classList.toggle('today', !hol && +rows[k].getAttribute('data-d')===now.dow);
   }
 
   // ---- kontrolky
@@ -760,7 +788,7 @@ footer a{color:#fff}
     baterie:{t:'Dobíjení',n:'kontrolka dobíjení',u:'red',ul:'Jeďte rovnou do servisu',x:'Alternátor nedobíjí baterii a auto pojede jen do jejího vybití. Vypněte rádio, vyhřívání a klimatizaci, hlídejte teplotu motoru a jeďte rovnou k nám. Závadu najdeme a opravíme.'},
     teplota:{t:'Teplota motoru',n:'kontrolka teploty motoru',u:'red',ul:'Zastavte',x:'Motor se přehřívá. Bezpečně zastavte, vypněte motor a nechte ho vychladnout. Víčko nádržky s chladicí kapalinou na horkém motoru neotvírejte, kapalina je pod tlakem. Najdeme příčinu a závadu opravíme.'},
     brzdy:{t:'Brzdy',n:'kontrolka brzd',u:'red',ul:'Nejezděte',x:'Pokud kontrolka svítí i po povolení ruční brzdy, může být v systému málo brzdové kapaliny nebo je závada na brzdách. S autem dál nejezděte a zavolejte nám.'},
-    pneu:{t:'Tlak v pneumatikách',n:'kontrolka tlaku v pneumatikách',u:'amber',ul:'Zkontrolujte tlak',x:'Některá pneumatika má nízký tlak. Zpomalte, zastavte na nejbližší pumpě a tlak zkontrolujte a dohustěte. Když tlak znovu klesá, pneumatiku zkontrolujeme a případně vyměníme.'},
+    pneu:{t:'Tlak v pneumatikách',n:'kontrolka tlaku v pneumatikách',u:'amber',ul:'Zkontrolujte tlak',x:'Některá pneumatika má nízký tlak. Zpomalte, zastavte na nejbližší pumpě, zkontrolujte tlak a pneumatiky dohustěte. Když tlak znovu klesá, pneumatiku zkontrolujeme a případně vyměníme.'},
     airbag:{t:'Airbag',n:'kontrolka airbagu',u:'red',ul:'Přijeďte co nejdřív',x:'Systém airbagů nebo předpínačů pásů hlásí závadu. Auto jede normálně, ale airbagy se při nehodě nemusí otevřít. Přijeďte co nejdřív na diagnostiku.'},
     zhaveni:{t:'Žhavení (diesel)',n:'kontrolka žhavení',u:'amber',ul:'Když bliká, přijeďte',x:'U dieselu se kontrolka po otočení klíčem na chvíli rozsvítí a pak zhasne, to je v pořádku. Když svítí dál nebo bliká za jízdy, motor hlásí závadu. Jezděte opatrně a přijeďte na diagnostiku.'},
     abs:{t:'ABS',n:'kontrolka ABS',u:'amber',ul:'Jeďte opatrně do servisu',x:'Systém ABS je mimo provoz. Brzdy fungují, ale při prudkém brzdění se mohou kola zablokovat. Jezděte opatrně, s větším odstupem, a přijeďte na diagnostiku.'}
@@ -830,6 +858,7 @@ footer a{color:#fff}
     var dv = dateEl.value, d = dv ? parseISO(dv) : null;
     if (!d) return fail('Vyberte den, kdy se vám to hodí.', dateEl);
     if (dv < dateEl.min) return fail('Nejbližší možný termín je ' + nomDate(parseISO(dateEl.min)), dateEl);
+    if (dv > dateEl.max) return fail('Termín si můžete vybrat nejvýš 4 měsíce dopředu.', dateEl);
     if (!HOURS[d.dow]) return fail('O víkendu máme zavřeno. Vyberte prosím pracovní den.', dateEl);
     if (isHol(d)){ var hd=niceDate(d); return fail(hd.charAt(0).toUpperCase()+hd.slice(1)+' je svátek a máme zavřeno. Vyberte prosím jiný den.', dateEl); }
     if (!name.value.trim()) return fail('Napište své jméno.', name);
@@ -838,7 +867,7 @@ footer a{color:#fff}
     var part = form.querySelector('input[name=part]:checked').value;
     var loan = document.getElementById('loan').checked;
     var what = needs.length ? needs.join(', ') : 'oprava podle poznámky';
-    var t = 'Děkujeme za objednávku. Auto ' + car.value.trim() + ' (' + what + ') chcete přivézt ' + niceDate(d) + ' ' + part + '.' +
+    var t = 'Děkujeme za objednávku. Auto: ' + car.value.trim().replace(/[.\s]+$/,'') + '. Co potřebuje: ' + what + '. Kdy: ' + nomDate(d) + ', ' + part + '.' +
       (loan ? ' Poznamenali jsme si, že jde o užitkové auto.' : '') + ' Termín vám potvrdíme na čísle ' + fmtPhone(digits) + '.';
     document.getElementById('sentText').textContent = nb(t);
     form.hidden = true;
@@ -895,7 +924,7 @@ footer a{color:#fff}
       es.forEach(function(e){ if(e.isIntersecting) seen.add(e.target); else seen.delete(e.target); });
       bar.classList.toggle('away', seen.size>0);
     });
-    io.observe(document.getElementById('objednat')); io.observe(document.querySelector('footer')); io.observe(document.getElementById('offer'));
+    io.observe(document.getElementById('objednat')); io.observe(document.querySelector('footer')); io.observe(document.getElementById('offer')); io.observe(document.getElementById('lampBook'));
   }
 
   updateStatus();
